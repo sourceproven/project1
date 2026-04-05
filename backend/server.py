@@ -13,6 +13,9 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import uvicorn
 
+from .database import init_db
+from .api_tools import router as tools_router
+
 ROOT = Path(r"D:\project3\local-video-studio")
 CONFIG_DIR = ROOT / "config"
 DATA_DIR = ROOT / "data"
@@ -35,6 +38,12 @@ APP.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Initialize database
+init_db()
+
+# Include API routers
+APP.include_router(tools_router)
 
 
 def read_json(path: Path, default: Any):
