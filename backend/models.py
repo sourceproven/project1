@@ -8,6 +8,7 @@ Implements:
 
 from datetime import datetime
 from typing import Optional
+from enum import Enum
 
 from sqlalchemy import (
     Boolean,
@@ -368,4 +369,234 @@ class PictureQualityAssessment(Base):
     __table_args__ = (
         Index("idx_blueprint_quality", "blueprint_id", "quality_score"),
         Index("idx_production_ready", "blueprint_id", "ready_for_production"),
+    )
+
+
+# ===== ENUMS AND TYPES =====
+
+
+class BlueprintTier(str, Enum):
+    """Blueprint tier classification"""
+    CONTENT_CREATION = "content_creation"
+    CREATOR_CHANNELS = "creator_channels"
+    AUTOMATION = "automation"
+    ENTERPRISE = "enterprise"
+    MONETIZATION = "monetization"
+    STRATEGIC = "strategic"
+
+
+class ErrorCategory(str, Enum):
+    """Error categories for escalation routing"""
+    TIMEOUT = "timeout"
+    PERMISSION_DENIED = "permission_denied"
+    VALIDATION_ERROR = "validation_error"
+    RESOURCE_EXHAUSTED = "resource_exhausted"
+    PROVIDER_UNAVAILABLE = "provider_unavailable"
+    API_FAILURE = "api_failure"
+    UNKNOWN = "unknown"
+
+
+class EscalationStatus(str, Enum):
+    """Escalation status"""
+    PENDING = "pending"
+    IN_PROGRESS = "in_progress"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    RESOLVED = "resolved"
+    ESCALATED = "escalated"
+
+
+class AssessmentStatus(str, Enum):
+    """Assessment status for Blueprint 19"""
+    PENDING = "pending"
+    IN_PROGRESS = "in_progress"
+    COMPLETED = "completed"
+    FAILED = "failed"
+
+
+# FIX #2: Quality Gate Models (placeholder - gates stored in blueprint_rules.py)
+
+
+# FIX #4: Fallback & Escalation Models
+
+
+class Fallback_Escalation_Rules(Base):
+    """Defines escalation rules for each blueprint"""
+    __tablename__ = "fallback_escalation_rules"
+
+    id = Column(Integer, primary_key=True)
+    blueprint_id = Column(Integer, nullable=False, unique=True, index=True)
+    blueprint_name = Column(String(255))
+    blueprint_tier = Column(String(50))  # Store as string, but should be BlueprintTier
+
+    escalation_required = Column(Boolean, default=True)
+    auto_escalate_after_attempts = Column(Integer, default=3)
+    timeout_seconds = Column(Integer, default=300)
+    escalation_target = Column(String(50))  # "user", "admin", "support"
+    fallback_strategy = Column(String(255), nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    __table_args__ = (
+        Index("idx_blueprint_tier", "blueprint_tier"),
+    )
+
+
+class Escalation_History(Base):
+    """Tracks escalation events and their resolution"""
+    __tablename__ = "escalation_history"
+
+    id = Column(Integer, primary_key=True)
+    execution_id = Column(String(255), nullable=False, index=True)
+    blueprint_id = Column(Integer, nullable=False, index=True)
+
+    error_category = Column(String(50))  # Store as string, but should be ErrorCategory
+    error_message = Column(Text)
+
+    escalation_status = Column(String(50))  # Store as string, but should be EscalationStatus
+    escalation_target = Column(String(50))  # "user", "admin", "support"
+    escalation_reason = Column(Text)
+
+    escalated_at = Column(DateTime, default=datetime.utcnow)
+    timeout_at = Column(DateTime)
+    resolved_at = Column(DateTime, nullable=True)
+    resolution = Column(Text, nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    __table_args__ = (
+        Index("idx_execution_blueprint", "execution_id", "blueprint_id"),
+        Index("idx_escalation_status", "escalation_status"),
+        Index("idx_escalated_at", "escalated_at"),
+    )
+
+
+class Fallback_Outcome_Log(Base):
+    """Logs outcomes of fallback actions"""
+    __tablename__ = "fallback_outcome_log"
+
+    id = Column(Integer, primary_key=True)
+    execution_id = Column(String(255), nullable=False, index=True)
+    blueprint_id = Column(Integer, nullable=False, index=True)
+
+    outcome_type = Column(String(50))  # "success", "partial", "failure"
+    is_successful = Column(Boolean)
+
+    original_error = Column(Text, nullable=True)
+    fallback_action = Column(String(255), nullable=True)
+    fallback_result = Column(Text, nullable=True)  # JSON
+
+    retry_count = Column(Integer, default=0)
+    duration_seconds = Column(Float, default=0.0)
+
+    notes = Column(Text, nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        Index("idx_execution_outcome", "execution_id", "outcome_type"),
+    )
+
+
+# FIX #7: Decision Timeout Models
+
+
+class Decision_Cache(Base):
+    """Caches decisions for repeated requests"""
+    __tablename__ = "decision_cache"
+
+    id = Column(Integer, primary_key=True)
+    request_hash = Column(String(255), unique=True, nullable=False, index=True)
+    decision_type = Column(String(50), nullable=False)
+    decision = Column(Text, nullable=False)  # JSON
+
+    cache_hit_count = Column(Integer, default=0)
+    cached_at = Column(DateTime, default=datetime.utcnow)
+    expires_at = Column(DateTime)
+
+    __table_args__ = (
+        Index("idx_cache_expiry", "expires_at"),
+    )
+
+
+class Decision_History(Base):
+    """Logs all decisions made"""
+    __tablename__ = "decision_history"
+
+    id = Column(Integer, primary_key=True)
+    execution_id = Column(String(255), unique=True, nullable=False, index=True)
+    decision_type = Column(String(50), nullable=False)
+
+    decision = Column(Text, nullable=True)  # JSON
+    processing_time_ms = Column(Integer)
+
+    timeout_occurred = Column(Boolean, default=False)
+    fallback_used = Column(Boolean, default=False)
+    escalated_to_user = Column(Boolean, default=False)
+
+    error = Column(Text, nullable=True)
+
+    timestamp = Column(DateTime, default=datetime.utcnow, index=True)
+
+    __table_args__ = (
+        Index("idx_decision_type_time", "decision_type", "timestamp"),
+    )
+
+
+# FIX #8: Blueprint 19 Strategic Assessment Models
+
+
+class Strategic_Assessment_Reports(Base):
+    """Monthly strategic assessment reports for Blueprint 19"""
+    __tablename__ = "strategic_assessment_reports"
+
+    id = Column(Integer, primary_key=True)
+    assessment_date = Column(DateTime, default=datetime.utcnow, index=True)
+
+    current_level = Column(Integer)  # Chase AI level 0-6
+    target_level = Column(Integer, default=6)
+
+    capability_scores = Column(JSON)  # Dict of capability -> score
+    readiness_score = Column(Float)  # 0.0 - 1.0
+
+    gap_analysis = Column(JSON)  # Dict of gaps and remediation
+    roadmap = Column(JSON)  # Roadmap to target level
+
+    assessment_status = Column(String(50))  # Store as string, but should be AssessmentStatus
+
+    notes = Column(Text, nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        Index("idx_assessment_date", "assessment_date"),
+        Index("idx_current_level", "current_level"),
+    )
+
+
+class Blueprint_19_Monitoring_Tasks(Base):
+    """Background monitoring tasks for Blueprint 19"""
+    __tablename__ = "blueprint_19_monitoring_tasks"
+
+    id = Column(Integer, primary_key=True)
+    task_name = Column(String(255), nullable=False)
+
+    task_type = Column(String(50))  # "assessment", "monitoring", "remediation"
+    frequency = Column(String(50))  # "daily", "weekly", "monthly"
+
+    next_run_at = Column(DateTime)
+    last_run_at = Column(DateTime, nullable=True)
+    last_status = Column(String(50), nullable=True)
+
+    is_active = Column(Boolean, default=True)
+    details = Column(JSON, nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    __table_args__ = (
+        Index("idx_next_run", "next_run_at"),
+        Index("idx_is_active", "is_active"),
     )
