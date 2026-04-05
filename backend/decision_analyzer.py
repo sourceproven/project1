@@ -1,11 +1,23 @@
-"""Decision Timeout Logic implementation (FIX #7)"""
+"""Decision Timeout Logic implementation (FIX #7)
+Includes API limit detection and graceful fallback strategies.
+"""
 from typing import Dict, Any, Optional, Tuple
 from datetime import datetime, timedelta
 import hashlib
 import time
 import uuid
 import json
+import logging
 from enum import Enum
+
+# Configure logging for API limit warnings
+logger = logging.getLogger(__name__)
+handler = logging.StreamHandler()
+handler.setLevel(logging.WARNING)
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - API_LIMIT: %(message)s')
+handler.setFormatter(formatter)
+if not logger.handlers:
+    logger.addHandler(handler)
 
 class DecisionType(Enum):
     STAGE_ROUTING = "stage_routing"
@@ -14,13 +26,27 @@ class DecisionType(Enum):
     CONTENT_ANALYSIS = "content_analysis"
 
 class AnalyzerAgent:
-    """Decision analyzer with timeout logic and caching"""
+    """Decision analyzer with timeout logic and caching.
+
+    Features:
+    - 30-second timeout with fallback decisions
+    - Request-level caching (1 hour TTL)
+    - API limit detection and graceful degradation
+    - Circuit breaker pattern when limits exceeded
+    """
     TIMEOUT_SECONDS = 30
     CACHE_DURATION_SECONDS = 3600
-    
-    def __init__(self, cache: Optional[Dict] = None):
+    API_LIMIT_THRESHOLD = 0.8  # Warn at 80% usage
+    CIRCUIT_BREAKER_THRESHOLD = 0.95  # Break at 95% usage
+
+    def __init__(self, cache: Optional[Dict] = None, enable_api_limits: bool = True):
         self.cache = cache or {}
         self.decision_history = []
+        self.api_call_count = 0
+        self.api_limit_warnings = []
+        self.circuit_breaker_active = False
+        self.enable_api_limits = enable_api_limits
+        self.max_api_calls_per_hour = 100  # Configurable limit
     
     def analyze_with_timeout(
         self,
@@ -30,10 +56,20 @@ class AnalyzerAgent:
         """
         Analyze request with 30-second timeout.
         Returns (success, decision, status_message)
+
+        May raise RuntimeError if circuit breaker is active (API limits exceeded).
         """
         start_time = time.time()
         execution_id = str(uuid.uuid4())
-        
+
+        # Check API limits before processing
+        try:
+            self._check_api_limits(f"analyze_{decision_type.value}")
+        except RuntimeError as e:
+            # Return cached fallback if available
+            logger.error(f"API limit check failed: {str(e)}")
+            return False, self._get_fallback_decision(request_data, decision_type), str(e)
+
         request_hash = self._hash_request(request_data)
         cached_decision = self._get_cached_decision(request_hash)
         if cached_decision:
@@ -192,3 +228,66 @@ class AnalyzerAgent:
     def clear_history(self) -> None:
         """Clear decision history"""
         self.decision_history = []
+
+    def _check_api_limits(self, operation: str = "analyze") -> None:
+        """Check API call limits and emit warnings if approaching threshold.
+
+        Args:
+            operation: Name of the operation consuming API calls
+
+        Raises:
+            RuntimeError: If circuit breaker is active (API limits exceeded)
+        """
+        if not self.enable_api_limits:
+            return
+
+        self.api_call_count += 1
+        usage_percent = (self.api_call_count / self.max_api_calls_per_hour) * 100
+
+        # Warning at 80% threshold
+        if usage_percent >= (self.API_LIMIT_THRESHOLD * 100):
+            msg = (f"{operation} approaching API limit: "
+                   f"{self.api_call_count}/{self.max_api_calls_per_hour} "
+                   f"({usage_percent:.1f}% used)")
+            logger.warning(msg)
+            self.api_limit_warnings.append({
+                "timestamp": datetime.utcnow().isoformat(),
+                "operation": operation,
+                "usage_percent": usage_percent,
+                "call_count": self.api_call_count,
+                "message": msg
+            })
+
+        # Circuit breaker at 95% threshold
+        if usage_percent >= (self.CIRCUIT_BREAKER_THRESHOLD * 100):
+            msg = (f"CIRCUIT BREAKER ACTIVATED: API limit threshold exceeded "
+                   f"({usage_percent:.1f}%). Falling back to cached decisions only.")
+            logger.error(msg)
+            self.circuit_breaker_active = True
+            self.api_limit_warnings.append({
+                "timestamp": datetime.utcnow().isoformat(),
+                "operation": operation,
+                "usage_percent": usage_percent,
+                "call_count": self.api_call_count,
+                "message": msg,
+                "severity": "CRITICAL"
+            })
+            raise RuntimeError(f"API limit threshold exceeded: {usage_percent:.1f}%")
+
+    def get_api_limit_status(self) -> Dict[str, Any]:
+        """Get current API limit status."""
+        usage_percent = (self.api_call_count / self.max_api_calls_per_hour) * 100
+        return {
+            "total_calls": self.api_call_count,
+            "limit": self.max_api_calls_per_hour,
+            "usage_percent": usage_percent,
+            "circuit_breaker_active": self.circuit_breaker_active,
+            "warnings_count": len(self.api_limit_warnings),
+            "recent_warnings": self.api_limit_warnings[-5:] if self.api_limit_warnings else []
+        }
+
+    def reset_api_limits(self) -> None:
+        """Reset API call counter (call this hourly in production)."""
+        self.api_call_count = 0
+        self.circuit_breaker_active = False
+        self.api_limit_warnings = []
