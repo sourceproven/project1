@@ -1,0 +1,500 @@
+{
+  "id": "lvs-1775364125",
+  "name": "Smoke Local Studio",
+  "created_at": "2026-04-05T13:42:05.301207",
+  "updated_at": "2026-04-05T13:43:09.093738",
+  "topic": "What actually happens inside your washing machine when the spin cycle starts",
+  "niche": "process reveal educational shorts",
+  "tone": "curious, precise, cinematic",
+  "language": "english",
+  "workflow_template": "local-process-revealer",
+  "stage_order": [
+    "channel_setup",
+    "planning",
+    "scripting",
+    "scene_design",
+    "visual_generation",
+    "audio_generation",
+    "captions",
+    "compile_preview",
+    "production"
+  ],
+  "stages": [
+    {
+      "id": "channel_setup",
+      "label": "Channel Setup",
+      "description": "Create a project, capture topic inputs, and choose the initial workflow template.",
+      "supports_upload": true,
+      "supports_skip": false,
+      "accepted_uploads": [
+        "project_brief",
+        "research_notes"
+      ],
+      "mode": "review",
+      "status": "ready",
+      "provider_id": null,
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    },
+    {
+      "id": "planning",
+      "label": "Planning",
+      "description": "Generate the concept, title directions, hook options, and outline.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "outline",
+        "script_notes",
+        "planning_doc"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "claude_planner",
+        "concepts": [
+          "The hidden process behind What actually happens inside your washing machine when the spin cycle starts",
+          "What most people miss about What actually happens inside your washing machine when the spin cycle starts",
+          "Why What actually happens inside your washing machine when the spin cycle starts works the way it does"
+        ],
+        "titles": [
+          "The Hidden Process Behind What actually happens inside your washing machine when the spin cycle starts",
+          "What Actually Happens Inside What actually happens inside your washing machine when the spin cycle starts",
+          "The Secret Engineering of What actually happens inside your washing machine when the spin cycle starts"
+        ],
+        "hooks": [
+          "What actually happens inside your washing machine when the spin cycle starts looks simple, but the real process is far more engineered than it seems.",
+          "The part of What actually happens inside your washing machine when the spin cycle starts you never see is the part doing all the work."
+        ],
+        "outline": [
+          "Open with the hidden claim",
+          "Reveal the first stage",
+          "Explain the chain reaction",
+          "Show the visible outcome",
+          "Close the loop with everyday relevance"
+        ],
+        "automation_note": "Planning completed through claude_planner.",
+        "handoff_ready": true,
+        "niche": "process reveal educational shorts",
+        "claude_lead": {
+          "active": true,
+          "note": "Claude is marked as lead for Planning."
+        }
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:42:05.419368",
+          "event": "claude_handoff",
+          "detail": "Take the lead on stage 'Planning' for project 'Smoke Local Studio'. Topic: What actually happens inside your washing machine when the spin cycle starts. Niche: process reveal educational shorts. Current provider: claude_lead. Current mode: generate."
+        },
+        {
+          "timestamp": "2026-04-05T13:42:05.439538",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:42:05.440988",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        }
+      ],
+      "last_error": ""
+    },
+    {
+      "id": "scripting",
+      "label": "Scripting",
+      "description": "Build narration, scene logic, captions, and production copy.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "voice_script",
+        "scene_script",
+        "captions_text"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "claude_planner",
+        "voice_script": "Let us reveal what actually happens inside What actually happens inside your washing machine when the spin cycle starts. We will walk through the hidden stages step by step and show how the internal system creates the result you see every day.",
+        "scene_script": [
+          {
+            "scene_id": "S1",
+            "beat": "Open with the surprising claim"
+          },
+          {
+            "scene_id": "S2",
+            "beat": "Reveal the first mechanism"
+          },
+          {
+            "scene_id": "S3",
+            "beat": "Explain how it escalates"
+          },
+          {
+            "scene_id": "S4",
+            "beat": "Show the visible result"
+          }
+        ],
+        "captions_text": "Let us reveal what actually happens inside What actually happens inside your washing machine when the spin cycle starts. We will walk through the hidden stages step by step and show how the internal system creates the result you see every day.",
+        "automation_note": "Scripting completed through claude_planner.",
+        "claude_lead": {
+          "active": true,
+          "note": "Claude is marked as lead for Scripting."
+        }
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:42:05.461497",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:42:05.461497",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        }
+      ],
+      "last_error": ""
+    },
+    {
+      "id": "scene_design",
+      "label": "Scene Design",
+      "description": "Turn the script into scene cards with prompt-ready visual instructions.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "scene_json",
+        "storyboard",
+        "prompt_sheet"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "claude_planner",
+        "scenes": [
+          {
+            "scene_id": "S1",
+            "caption": "Everything begins before you notice it",
+            "visual_prompt": "Hero opening card for What actually happens inside your washing machine when the spin cycle starts",
+            "duration_seconds": 4
+          },
+          {
+            "scene_id": "S2",
+            "caption": "The first stage prepares the full chain",
+            "visual_prompt": "Cutaway explaining the first inner stage of What actually happens inside your washing machine when the spin cycle starts",
+            "duration_seconds": 5
+          },
+          {
+            "scene_id": "S3",
+            "caption": "The key mechanism takes over",
+            "visual_prompt": "Close-up of the core mechanism inside What actually happens inside your washing machine when the spin cycle starts",
+            "duration_seconds": 5
+          },
+          {
+            "scene_id": "S4",
+            "caption": "The result rises to the surface",
+            "visual_prompt": "Final reveal connecting What actually happens inside your washing machine when the spin cycle starts back to daily life",
+            "duration_seconds": 4
+          }
+        ],
+        "visual_prompts": [
+          "Hero opening card for What actually happens inside your washing machine when the spin cycle starts",
+          "Cutaway explaining the first inner stage of What actually happens inside your washing machine when the spin cycle starts",
+          "Close-up of the core mechanism inside What actually happens inside your washing machine when the spin cycle starts",
+          "Final reveal connecting What actually happens inside your washing machine when the spin cycle starts back to daily life"
+        ],
+        "durations": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "automation_note": "Scene design completed through claude_planner.",
+        "claude_lead": {
+          "active": true,
+          "note": "Claude is marked as lead for Scene Design."
+        }
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:42:05.482416",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:42:05.484569",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        }
+      ],
+      "last_error": ""
+    },
+    {
+      "id": "visual_generation",
+      "label": "Visual Generation",
+      "description": "Generate stills, motion visuals, or video segments for each scene.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "scene_images",
+        "scene_videos",
+        "thumbnail_images"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "flow_images",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "flow_images",
+        "scene_assets": [
+          {
+            "scene_id": "S1",
+            "provider": "flow_images",
+            "status": "planned",
+            "asset_type": "image_plan",
+            "prompt": "Hero opening card for What actually happens inside your washing machine when the spin cycle starts"
+          },
+          {
+            "scene_id": "S2",
+            "provider": "flow_images",
+            "status": "planned",
+            "asset_type": "image_plan",
+            "prompt": "Cutaway explaining the first inner stage of What actually happens inside your washing machine when the spin cycle starts"
+          },
+          {
+            "scene_id": "S3",
+            "provider": "flow_images",
+            "status": "planned",
+            "asset_type": "image_plan",
+            "prompt": "Close-up of the core mechanism inside What actually happens inside your washing machine when the spin cycle starts"
+          },
+          {
+            "scene_id": "S4",
+            "provider": "flow_images",
+            "status": "planned",
+            "asset_type": "image_plan",
+            "prompt": "Final reveal connecting What actually happens inside your washing machine when the spin cycle starts back to daily life"
+          }
+        ],
+        "thumbnail_candidates": [
+          {
+            "id": "thumb-1",
+            "label": "Bold close-up"
+          },
+          {
+            "id": "thumb-2",
+            "label": "Cutaway reveal"
+          }
+        ],
+        "automation_note": "Visual stage prepared through flow_images."
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:42:05.506192",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=flow_images"
+        },
+        {
+          "timestamp": "2026-04-05T13:42:05.508310",
+          "event": "completed",
+          "detail": "provider=flow_images"
+        }
+      ],
+      "last_error": ""
+    },
+    {
+      "id": "audio_generation",
+      "label": "Audio Generation",
+      "description": "Generate narration, optional music direction, and spoken variants.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "narration_audio",
+        "music_track",
+        "voice_reference"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "elevenlabs_tts",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "elevenlabs_tts",
+        "narration_audio": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-audio\\elevenlabs-tts-20260405-134208-381276.mp3",
+        "audio_url": "http://host.docker.internal:8031/media/audio/elevenlabs-tts-20260405-134208-381276.mp3",
+        "voice_metadata": {
+          "status": "ok",
+          "provider": "elevenlabs",
+          "audio_file": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-audio\\elevenlabs-tts-20260405-134208-381276.mp3",
+          "audio_url": "http://host.docker.internal:8031/media/audio/elevenlabs-tts-20260405-134208-381276.mp3"
+        },
+        "automation_note": "Audio generated through ElevenLabs."
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:42:05.528552",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=elevenlabs_tts"
+        },
+        {
+          "timestamp": "2026-04-05T13:42:08.385572",
+          "event": "completed",
+          "detail": "provider=elevenlabs_tts"
+        }
+      ],
+      "last_error": ""
+    },
+    {
+      "id": "captions",
+      "label": "Captions",
+      "description": "Create subtitles or skip captions depending on project settings.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "srt_file",
+        "vtt_file",
+        "caption_segments_json"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "whisper_captions",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "whisper_captions",
+        "captions_file": "",
+        "timed_segments": [
+          {
+            "id": 1,
+            "start": 0,
+            "end": 3,
+            "text": "Let us reveal what actually happens inside What actually happens inside your washing machine when the spin cycle starts."
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 6,
+            "text": "We will walk through the hidden stages step by step and show how the internal system creates the result you see every day."
+          }
+        ],
+        "automation_note": "Caption timing generated with a local fallback caption map."
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:42:08.410118",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:42:08.411123",
+          "event": "completed",
+          "detail": "provider=whisper_captions"
+        }
+      ],
+      "last_error": ""
+    },
+    {
+      "id": "compile_preview",
+      "label": "Compile Preview",
+      "description": "Assemble a first-pass video preview for review.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "preview_video",
+        "timeline_file",
+        "project_file"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "local_renderer",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "local_renderer",
+        "preview_video": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-134208-449153\\render.mp4",
+        "preview_report": {
+          "frame_count": 800,
+          "duration_seconds": 30.0,
+          "provider": "local-render"
+        },
+        "final_audio": "",
+        "video_url": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-134208-449153\\render.mp4",
+        "automation_note": "Render completed through the local renderer."
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:42:08.433466",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=local_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:42:35.444899",
+          "event": "completed",
+          "detail": "provider=local_renderer"
+        }
+      ],
+      "last_error": ""
+    },
+    {
+      "id": "production",
+      "label": "Production",
+      "description": "Produce the final export and save project outputs.",
+      "supports_upload": true,
+      "supports_skip": false,
+      "accepted_uploads": [
+        "final_video",
+        "thumbnail",
+        "metadata_bundle"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "local_renderer",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "local_renderer",
+        "final_video": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-134235-487680\\render.mp4",
+        "metadata_bundle": {
+          "frame_count": 800,
+          "duration_seconds": 30.0,
+          "provider": "local-render"
+        },
+        "final_audio": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-134235-487680\\narration.mp3",
+        "video_url": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-134235-487680\\render.mp4",
+        "automation_note": "Render completed through the local renderer."
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:42:35.470983",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=local_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:43:09.093738",
+          "event": "completed",
+          "detail": "provider=local_renderer"
+        }
+      ],
+      "last_error": ""
+    }
+  ],
+  "outputs": [
+    {
+      "timestamp": "2026-04-05T13:43:09.093738",
+      "kind": "final_video",
+      "path": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-134235-487680\\render.mp4"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Video Studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <h1>Local Video Studio</h1>
+      <p class="muted">Fresh rebuild: prompt in, final video out.</p>
+      <button id="refresh-btn" class="btn">Refresh</button>
+      <div id="status" class="status">booting</div>
+      <div class="projects-panel">
+        <h2>Projects</h2>
+        <div id="project-list"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="panel">
+        <h2>New Project</h2>
+        <div class="form-grid">
+          <input id="project-name" class="input" placeholder="Project name">
+          <select id="project-language" class="input">
+            <option value="english">English</option>
+            <option value="arabic">Arabic</option>
+          </select>
+          <input id="project-tone" class="input" value="clean, cinematic" placeholder="Tone">
+          <select id="project-format" class="input">
+            <option value="short">Short</option>
+            <option value="vertical">Vertical</option>
+          </select>
+          <textarea id="project-prompt" class="textarea" rows="4" placeholder="Enter the production prompt"></textarea>
+        </div>
+        <div class="actions">
+          <button id="create-project-btn" class="btn primary">Create Project</button>
+          <button id="seed-btn" class="btn">Use Demo Prompt</button>
+          <button id="run-project-btn" class="btn primary">Run Production</button>
+        </div>
+        <pre id="log" class="log">Ready.</pre>
+      </section>
+
+      <section class="panel">
+        <h2>Selected Project</h2>
+        <div id="project-summary" class="summary">No project selected.</div>
+      </section>
+
+      <section class="panel">
+        <h2>Stages</h2>
+        <div id="stage-list" class="stage-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Preview</h2>
+        <div id="preview" class="preview">No output yet.</div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

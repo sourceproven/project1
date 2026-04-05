@@ -1,0 +1,153 @@
+{
+  "id": "lvs-1775366426",
+  "name": "Fresh Smoke",
+  "prompt": "What actually happens inside your washing machine when the spin cycle starts",
+  "language": "english",
+  "tone": "clean, cinematic",
+  "format": "short",
+  "created_at": "2026-04-05T14:20:26.136354",
+  "updated_at": "2026-04-05T14:21:17.257746",
+  "stages": [
+    {
+      "id": "intake",
+      "label": "Prompt Intake",
+      "description": "Capture the core prompt, language, tone, and output format.",
+      "mode": "review",
+      "status": "ready",
+      "provider_id": "manual",
+      "uploads": [],
+      "outputs": {},
+      "error": ""
+    },
+    {
+      "id": "plan",
+      "label": "Director Pack",
+      "description": "Turn the prompt into titles, hook, and outline.",
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude",
+      "uploads": [],
+      "outputs": {
+        "titles": [
+          "The hidden process behind What actually happens inside your washing machine when the spin cycle starts",
+          "What really happens inside What actually happens inside your washing machine when the spin cycle starts",
+          "Why What actually happens inside your washing machine when the spin cycle starts works the way it does"
+        ],
+        "hook": "What actually happens inside your washing machine when the spin cycle starts looks simple, but the real process is far more engineered than it seems.",
+        "outline": [
+          "Open with the surprising claim",
+          "Reveal the first hidden stage",
+          "Explain the chain reaction",
+          "Show the visible result"
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "script",
+      "label": "Narrative Pack",
+      "description": "Create voice script and scene logic.",
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude",
+      "uploads": [],
+      "outputs": {
+        "voice_script": "Let us reveal what actually happens inside What actually happens inside your washing machine when the spin cycle starts. We will walk through the hidden stages step by step and show how the final result appears.",
+        "scene_script": [
+          {
+            "scene_id": "S1",
+            "caption": "Open with the hidden claim"
+          },
+          {
+            "scene_id": "S2",
+            "caption": "Reveal the first mechanism"
+          },
+          {
+            "scene_id": "S3",
+            "caption": "Explain the chain reaction"
+          },
+          {
+            "scene_id": "S4",
+            "caption": "Show the visible result"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "visuals",
+      "label": "Shot Blueprint",
+      "description": "Define the scenes and visual prompts.",
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "placeholder_visuals",
+      "uploads": [],
+      "outputs": {
+        "scenes": [
+          {
+            "scene_id": "S1",
+            "caption": "Everything begins before you notice it",
+            "visual_prompt": "Hero opening card for What actually happens inside your washing machine when the spin cycle starts",
+            "duration_seconds": 4
+          },
+          {
+            "scene_id": "S2",
+            "caption": "The first hidden stage prepares the chain",
+            "visual_prompt": "Cutaway explanation of the first inner stage of What actually happens inside your washing machine when the spin cycle starts",
+            "duration_seconds": 5
+          },
+          {
+            "scene_id": "S3",
+            "caption": "The key mechanism takes over",
+            "visual_prompt": "Close-up of the core mechanism inside What actually happens inside your washing machine when the spin cycle starts",
+            "duration_seconds": 5
+          },
+          {
+            "scene_id": "S4",
+            "caption": "The result reaches the surface",
+            "visual_prompt": "Final reveal connecting What actually happens inside your washing machine when the spin cycle starts back to daily life",
+            "duration_seconds": 4
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "audio",
+      "label": "Voice And Sound",
+      "description": "Generate or inject narration audio.",
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "elevenlabs_tts",
+      "uploads": [],
+      "outputs": {
+        "audio_file": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-audio\\elevenlabs-tts-20260405-142028-701714.mp3",
+        "audio_url": "http://host.docker.internal:8031/media/audio/elevenlabs-tts-20260405-142028-701714.mp3",
+        "source": "elevenlabs"
+      },
+      "error": ""
+    },
+    {
+      "id": "render",
+      "label": "Finishing",
+      "description": "Compile the final video.",
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "local_renderer",
+      "uploads": [],
+      "outputs": {
+        "final_video": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-142028-720368\\render.mp4",
+        "audio_file": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-142028-720368\\narration.mp3",
+        "source": "local_renderer"
+      },
+      "error": ""
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "final_video",
+      "path": "C:\\Users\\Project2\\.openclaw\\workspace\\memory\\generated-video\\20260405-142028-720368\\render.mp4",
+      "timestamp": "2026-04-05T14:21:17.257746"
+    }
+  ]
+}

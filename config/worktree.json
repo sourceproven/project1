@@ -1,0 +1,71 @@
+{
+  "worktree": {
+    "id": "prompt_to_production",
+    "label": "Prompt to Production",
+    "description": "A VEO-style prompt-first production worktree adapted to the local stack.",
+    "entrypoint": "single_prompt",
+    "principles": [
+      "one prompt can start the whole pipeline",
+      "every phase can be generated, uploaded, skipped, or reused",
+      "provider choice exists at every meaningful step",
+      "each phase hands off a normalized contract to the next",
+      "local-first production stays the default path"
+    ],
+    "phases": [
+      {
+        "id": "prompt_intake",
+        "label": "Prompt Intake",
+        "goal": "Capture the user's prompt, language, tone, format, and intent.",
+        "maps_to_stages": ["channel_setup"]
+      },
+      {
+        "id": "director_pack",
+        "label": "Director Pack",
+        "goal": "Turn the prompt into concept direction, titles, hooks, visual intent, and production goals.",
+        "maps_to_stages": ["planning"]
+      },
+      {
+        "id": "narrative_pack",
+        "label": "Narrative Pack",
+        "goal": "Build script, narration, caption language, and story logic.",
+        "maps_to_stages": ["scripting"]
+      },
+      {
+        "id": "shot_blueprint",
+        "label": "Shot Blueprint",
+        "goal": "Define scenes, prompt cards, shot durations, and asset requirements.",
+        "maps_to_stages": ["scene_design"]
+      },
+      {
+        "id": "visuals",
+        "label": "Visuals",
+        "goal": "Generate or inject stills, clips, motion pieces, or thumbnails.",
+        "maps_to_stages": ["visual_generation"]
+      },
+      {
+        "id": "voice_and_sound",
+        "label": "Voice and Sound",
+        "goal": "Generate or inject narration, music, and supporting audio.",
+        "maps_to_stages": ["audio_generation"]
+      },
+      {
+        "id": "text_and_captions",
+        "label": "Text and Captions",
+        "goal": "Generate or inject timed subtitle layers and on-screen text timing.",
+        "maps_to_stages": ["captions"]
+      },
+      {
+        "id": "assembly",
+        "label": "Assembly",
+        "goal": "Compile a coherent preview from assets, voice, and text layers.",
+        "maps_to_stages": ["compile_preview"]
+      },
+      {
+        "id": "finishing",
+        "label": "Finishing",
+        "goal": "Produce the final export and save the delivery bundle.",
+        "maps_to_stages": ["production"]
+      }
+    ]
+  }
+}

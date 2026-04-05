@@ -1,0 +1,6 @@
+.env
+test.db
+__pycache__/
+*.pyc
+*.log
+.run/

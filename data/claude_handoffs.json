@@ -1,0 +1,37 @@
+{
+  "handoffs": [
+    {
+      "id": "claude-1775364125418",
+      "timestamp": "2026-04-05T13:42:05.418726",
+      "project_id": "lvs-1775364125",
+      "project_name": "Smoke Local Studio",
+      "stage_id": "planning",
+      "stage_label": "Planning",
+      "provider_id": "claude_lead",
+      "prompt": "Take the lead on stage 'Planning' for project 'Smoke Local Studio'. Topic: What actually happens inside your washing machine when the spin cycle starts. Niche: process reveal educational shorts. Current provider: claude_lead. Current mode: generate.",
+      "status": "queued"
+    },
+    {
+      "id": "claude-1775365833850",
+      "timestamp": "2026-04-05T14:10:33.850203",
+      "project_id": "lvs-1775364586",
+      "project_name": "Arabic Process Reveal",
+      "stage_id": "channel_setup",
+      "stage_label": "Channel Setup",
+      "provider_id": "claude_lead",
+      "prompt": "Take the lead on stage 'Channel Setup' for project 'Arabic Process Reveal'. Topic: 10 deadliest behavior thst most people ignore. Niche: arabic process reveal shorts. Current provider: None. Current mode: generate.",
+      "status": "queued"
+    },
+    {
+      "id": "claude-1775365836121",
+      "timestamp": "2026-04-05T14:10:36.121195",
+      "project_id": "lvs-1775364586",
+      "project_name": "Arabic Process Reveal",
+      "stage_id": "channel_setup",
+      "stage_label": "Channel Setup",
+      "provider_id": "claude_lead",
+      "prompt": "Take the lead on stage 'Channel Setup' for project 'Arabic Process Reveal'. Topic: 10 deadliest behavior thst most people ignore. Niche: arabic process reveal shorts. Current provider: claude_lead. Current mode: generate.",
+      "status": "queued"
+    }
+  ]
+}

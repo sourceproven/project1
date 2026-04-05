@@ -1,0 +1,54 @@
+{
+  "providers": [
+    {
+      "id": "manual",
+      "label": "Manual",
+      "stages": ["intake"]
+    },
+    {
+      "id": "claude",
+      "label": "Claude",
+      "stages": ["plan", "script"]
+    },
+    {
+      "id": "openclaw",
+      "label": "OpenClaw",
+      "stages": ["plan", "script"]
+    },
+    {
+      "id": "chatgpt",
+      "label": "ChatGPT",
+      "stages": ["script"]
+    },
+    {
+      "id": "placeholder_visuals",
+      "label": "Placeholder Visuals",
+      "stages": ["visuals"]
+    },
+    {
+      "id": "flow",
+      "label": "Flow",
+      "stages": ["visuals"]
+    },
+    {
+      "id": "comfyui",
+      "label": "ComfyUI",
+      "stages": ["visuals"]
+    },
+    {
+      "id": "elevenlabs_tts",
+      "label": "ElevenLabs",
+      "stages": ["audio"]
+    },
+    {
+      "id": "upload",
+      "label": "Upload",
+      "stages": ["plan", "script", "visuals", "audio", "render"]
+    },
+    {
+      "id": "local_renderer",
+      "label": "Local Renderer",
+      "stages": ["render"]
+    }
+  ]
+}

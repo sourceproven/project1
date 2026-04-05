@@ -1,0 +1,2007 @@
+{
+  "id": "lvs-1775364586",
+  "name": "Arabic Process Reveal",
+  "created_at": "2026-04-05T13:49:46.695824",
+  "updated_at": "2026-04-05T14:10:36.121195",
+  "topic": "10 deadliest behavior thst most people ignore",
+  "niche": "arabic process reveal shorts",
+  "tone": "واضح ومشوق",
+  "language": "arabic",
+  "workflow_template": "local-process-revealer",
+  "stage_order": [
+    "channel_setup",
+    "planning",
+    "scripting",
+    "scene_design",
+    "visual_generation",
+    "audio_generation",
+    "captions",
+    "compile_preview",
+    "production"
+  ],
+  "stages": [
+    {
+      "id": "channel_setup",
+      "label": "Channel Setup",
+      "description": "Create a project, capture topic inputs, and choose the initial workflow template.",
+      "supports_upload": true,
+      "supports_skip": false,
+      "accepted_uploads": [
+        "project_brief",
+        "research_notes"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "channel_name": "Arabic Process Reveal",
+        "topic": "10 deadliest behavior thst most people ignore",
+        "niche": "arabic process reveal shorts",
+        "tone": "واضح ومشوق",
+        "language": "arabic",
+        "workflow_template": "local-process-revealer"
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:49:52.255826",
+          "event": "mode_changed",
+          "detail": "generate"
+        },
+        {
+          "timestamp": "2026-04-05T13:49:55.463959",
+          "event": "run_requested",
+          "detail": "mode=generate, provider="
+        },
+        {
+          "timestamp": "2026-04-05T13:49:55.465959",
+          "event": "completed",
+          "detail": "provider="
+        },
+        {
+          "timestamp": "2026-04-05T14:09:53.099985",
+          "event": "mode_changed",
+          "detail": "generate"
+        },
+        {
+          "timestamp": "2026-04-05T14:09:59.559670",
+          "event": "mode_changed",
+          "detail": "generate"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:03.280176",
+          "event": "run_requested",
+          "detail": "mode=generate, provider="
+        },
+        {
+          "timestamp": "2026-04-05T14:10:03.280176",
+          "event": "completed",
+          "detail": "provider="
+        },
+        {
+          "timestamp": "2026-04-05T14:10:28.885230",
+          "event": "run_requested",
+          "detail": "mode=generate, provider="
+        },
+        {
+          "timestamp": "2026-04-05T14:10:28.917142",
+          "event": "completed",
+          "detail": "provider="
+        },
+        {
+          "timestamp": "2026-04-05T14:10:33.850203",
+          "event": "claude_handoff",
+          "detail": "Take the lead on stage 'Channel Setup' for project 'Arabic Process Reveal'. Topic: 10 deadliest behavior thst most people ignore. Niche: arabic process reveal shorts. Current provider: None. Current mode: generate."
+        },
+        {
+          "timestamp": "2026-04-05T14:10:36.121195",
+          "event": "claude_handoff",
+          "detail": "Take the lead on stage 'Channel Setup' for project 'Arabic Process Reveal'. Topic: 10 deadliest behavior thst most people ignore. Niche: arabic process reveal shorts. Current provider: claude_lead. Current mode: generate."
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "channel_name",
+        "topic",
+        "niche",
+        "tone",
+        "language",
+        "workflow_template"
+      ],
+      "contract_outputs": [
+        "project_record",
+        "stage_selection"
+      ],
+      "default_provider_id": null,
+      "provider_label": "Claude Lead",
+      "provider_kind": "agent",
+      "provider_mode": "semi_auto",
+      "provider_notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": true
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": false
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "Project framing is in place.",
+      "progress_detail": "Topic, tone, language, and template are captured before stage work begins.",
+      "next_step": "Move into planning or replace the project brief.",
+      "has_outputs": true
+    },
+    {
+      "id": "planning",
+      "label": "Planning",
+      "description": "Generate the concept, title directions, hook options, and outline.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "outline",
+        "script_notes",
+        "planning_doc"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "claude_planner",
+        "concepts": [
+          "The hidden process behind 10 deadliest behavior thst most people ignore",
+          "What most people miss about 10 deadliest behavior thst most people ignore",
+          "Why 10 deadliest behavior thst most people ignore works the way it does"
+        ],
+        "titles": [
+          "The Hidden Process Behind 10 deadliest behavior thst most people ignore",
+          "What Actually Happens Inside 10 deadliest behavior thst most people ignore",
+          "The Secret Engineering of 10 deadliest behavior thst most people ignore"
+        ],
+        "hooks": [
+          "10 deadliest behavior thst most people ignore looks simple, but the real process is far more engineered than it seems.",
+          "The part of 10 deadliest behavior thst most people ignore you never see is the part doing all the work."
+        ],
+        "outline": [
+          "Open with the hidden claim",
+          "Reveal the first stage",
+          "Explain the chain reaction",
+          "Show the visible outcome",
+          "Close the loop with everyday relevance"
+        ],
+        "automation_note": "Planning completed through claude_planner.",
+        "handoff_ready": true,
+        "niche": "arabic process reveal shorts",
+        "claude_lead": {
+          "active": true,
+          "note": "Claude is marked as lead for Planning."
+        }
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:50:16.547821",
+          "event": "provider_changed",
+          "detail": "manual_review"
+        },
+        {
+          "timestamp": "2026-04-05T13:50:36.325748",
+          "event": "provider_changed",
+          "detail": "claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:50:41.260253",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:50:41.261995",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.689837",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.693940",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.206832",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.210618",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.671513",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.687263",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:43.839190",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:43.842919",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.569915",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.573683",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.442981",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.450269",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "topic",
+        "niche",
+        "tone",
+        "language"
+      ],
+      "contract_outputs": [
+        "concepts",
+        "titles",
+        "hooks",
+        "outline"
+      ],
+      "default_provider_id": "claude_lead",
+      "provider_label": "Claude Lead",
+      "provider_kind": "agent",
+      "provider_mode": "semi_auto",
+      "provider_notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": true
+        },
+        {
+          "id": "claude_planner",
+          "label": "Claude Planner",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Uses Claude/OpenClaw as the planning and structure engine.",
+          "is_selected": false
+        },
+        {
+          "id": "openclaw_reasoner",
+          "label": "OpenClaw Reasoner",
+          "kind": "agent",
+          "mode": "auto",
+          "notes": "Runs local or configured OpenClaw reasoning with low-burn model selection.",
+          "is_selected": false
+        },
+        {
+          "id": "manual_review",
+          "label": "Manual Review",
+          "kind": "human",
+          "mode": "manual",
+          "notes": "Pause a stage for human approval or edits.",
+          "is_selected": false
+        },
+        {
+          "id": "upload_assets",
+          "label": "Upload Assets",
+          "kind": "input",
+          "mode": "manual",
+          "notes": "Use uploaded files instead of generation for the current stage.",
+          "is_selected": false
+        },
+        {
+          "id": "skip_stage",
+          "label": "Skip Stage",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Mark the stage as intentionally skipped and continue with downstream stages.",
+          "is_selected": false
+        },
+        {
+          "id": "reuse_previous_outputs",
+          "label": "Reuse Previous Outputs",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Re-use existing outputs from a prior run instead of regenerating this stage.",
+          "is_selected": false
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": true
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "3 concepts and 3 title directions are ready.",
+      "progress_detail": "Planning completed through claude_planner.",
+      "next_step": "Pick a scripting provider or upload a planning doc.",
+      "has_outputs": true
+    },
+    {
+      "id": "scripting",
+      "label": "Scripting",
+      "description": "Build narration, scene logic, captions, and production copy.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "voice_script",
+        "scene_script",
+        "captions_text"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "claude_planner",
+        "voice_script": "دعنا نكشف ما يحدث فعلا داخل 10 deadliest behavior thst most people ignore. سنمر على المراحل الخفية خطوة بخطوة، ونوضح كيف تتحول الأجزاء الداخلية إلى نتيجة تراها كل يوم.",
+        "scene_script": [
+          {
+            "scene_id": "S1",
+            "beat": "Open with the surprising claim"
+          },
+          {
+            "scene_id": "S2",
+            "beat": "Reveal the first mechanism"
+          },
+          {
+            "scene_id": "S3",
+            "beat": "Explain how it escalates"
+          },
+          {
+            "scene_id": "S4",
+            "beat": "Show the visible result"
+          }
+        ],
+        "captions_text": "دعنا نكشف ما يحدث فعلا داخل 10 deadliest behavior thst most people ignore. سنمر على المراحل الخفية خطوة بخطوة، ونوضح كيف تتحول الأجزاء الداخلية إلى نتيجة تراها كل يوم.",
+        "automation_note": "Scripting completed through claude_planner.",
+        "claude_lead": {
+          "active": true,
+          "note": "Claude is marked as lead for Scripting."
+        }
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:50:50.701220",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:50:50.703264",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.760638",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.762610",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.273187",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.280091",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.720494",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.724491",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:43.892974",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:43.896589",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.634072",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.637882",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.557932",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.566683",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "approved_outline",
+        "tone",
+        "language"
+      ],
+      "contract_outputs": [
+        "voice_script",
+        "scene_script",
+        "captions"
+      ],
+      "default_provider_id": "claude_lead",
+      "provider_label": "Claude Lead",
+      "provider_kind": "agent",
+      "provider_mode": "semi_auto",
+      "provider_notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": true
+        },
+        {
+          "id": "openclaw_reasoner",
+          "label": "OpenClaw Reasoner",
+          "kind": "agent",
+          "mode": "auto",
+          "notes": "Runs local or configured OpenClaw reasoning with low-burn model selection.",
+          "is_selected": false
+        },
+        {
+          "id": "chatgpt_scripter",
+          "label": "ChatGPT Scripter",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Uses ChatGPT or OpenAI API style prompting for script drafting and revision.",
+          "is_selected": false
+        },
+        {
+          "id": "manual_review",
+          "label": "Manual Review",
+          "kind": "human",
+          "mode": "manual",
+          "notes": "Pause a stage for human approval or edits.",
+          "is_selected": false
+        },
+        {
+          "id": "upload_assets",
+          "label": "Upload Assets",
+          "kind": "input",
+          "mode": "manual",
+          "notes": "Use uploaded files instead of generation for the current stage.",
+          "is_selected": false
+        },
+        {
+          "id": "skip_stage",
+          "label": "Skip Stage",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Mark the stage as intentionally skipped and continue with downstream stages.",
+          "is_selected": false
+        },
+        {
+          "id": "reuse_previous_outputs",
+          "label": "Reuse Previous Outputs",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Re-use existing outputs from a prior run instead of regenerating this stage.",
+          "is_selected": false
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": true
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "Script draft built with 4 scene beats.",
+      "progress_detail": "دعنا نكشف ما يحدث فعلا داخل 10 deadliest behavior thst most people ignore. سنمر على المراحل الخفية خطوة بخطوة، ونوضح كيف تتحول الأجزاء الداخ…",
+      "next_step": "Refine the narration, upload a script, or move into scene design.",
+      "has_outputs": true
+    },
+    {
+      "id": "scene_design",
+      "label": "Scene Design",
+      "description": "Turn the script into scene cards with prompt-ready visual instructions.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "scene_json",
+        "storyboard",
+        "prompt_sheet"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "claude_planner",
+        "scenes": [
+          {
+            "scene_id": "S1",
+            "caption": "كل شيء يبدأ قبل أن تلاحظ أي شيء",
+            "visual_prompt": "Hero opening card for 10 deadliest behavior thst most people ignore",
+            "duration_seconds": 4
+          },
+          {
+            "scene_id": "S2",
+            "caption": "المرحلة الأولى تجهز السلسلة كلها",
+            "visual_prompt": "Cutaway explaining the first inner stage of 10 deadliest behavior thst most people ignore",
+            "duration_seconds": 5
+          },
+          {
+            "scene_id": "S3",
+            "caption": "الآلية الحاسمة تتولى المهمة",
+            "visual_prompt": "Close-up of the core mechanism inside 10 deadliest behavior thst most people ignore",
+            "duration_seconds": 5
+          },
+          {
+            "scene_id": "S4",
+            "caption": "النتيجة تبدأ بالظهور على السطح",
+            "visual_prompt": "Final reveal connecting 10 deadliest behavior thst most people ignore back to daily life",
+            "duration_seconds": 4
+          }
+        ],
+        "visual_prompts": [
+          "Hero opening card for 10 deadliest behavior thst most people ignore",
+          "Cutaway explaining the first inner stage of 10 deadliest behavior thst most people ignore",
+          "Close-up of the core mechanism inside 10 deadliest behavior thst most people ignore",
+          "Final reveal connecting 10 deadliest behavior thst most people ignore back to daily life"
+        ],
+        "durations": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "automation_note": "Scene design completed through claude_planner.",
+        "claude_lead": {
+          "active": true,
+          "note": "Claude is marked as lead for Scene Design."
+        }
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:51:00.888782",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:51:00.890778",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.829843",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.832903",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.344203",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.344203",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.757937",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.762131",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:43.942900",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:43.946372",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.703131",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.707786",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.676837",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.683494",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "scene_script",
+        "captions",
+        "style_direction"
+      ],
+      "contract_outputs": [
+        "scenes",
+        "visual_prompts",
+        "durations"
+      ],
+      "default_provider_id": "claude_lead",
+      "provider_label": "Claude Lead",
+      "provider_kind": "agent",
+      "provider_mode": "semi_auto",
+      "provider_notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": true
+        },
+        {
+          "id": "claude_planner",
+          "label": "Claude Planner",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Uses Claude/OpenClaw as the planning and structure engine.",
+          "is_selected": false
+        },
+        {
+          "id": "openclaw_reasoner",
+          "label": "OpenClaw Reasoner",
+          "kind": "agent",
+          "mode": "auto",
+          "notes": "Runs local or configured OpenClaw reasoning with low-burn model selection.",
+          "is_selected": false
+        },
+        {
+          "id": "codex_builder",
+          "label": "Codex Builder",
+          "kind": "agent",
+          "mode": "assistive",
+          "notes": "Best for implementation, glue logic, and recovery when a stage breaks.",
+          "is_selected": false
+        },
+        {
+          "id": "manual_review",
+          "label": "Manual Review",
+          "kind": "human",
+          "mode": "manual",
+          "notes": "Pause a stage for human approval or edits.",
+          "is_selected": false
+        },
+        {
+          "id": "upload_assets",
+          "label": "Upload Assets",
+          "kind": "input",
+          "mode": "manual",
+          "notes": "Use uploaded files instead of generation for the current stage.",
+          "is_selected": false
+        },
+        {
+          "id": "skip_stage",
+          "label": "Skip Stage",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Mark the stage as intentionally skipped and continue with downstream stages.",
+          "is_selected": false
+        },
+        {
+          "id": "reuse_previous_outputs",
+          "label": "Reuse Previous Outputs",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Re-use existing outputs from a prior run instead of regenerating this stage.",
+          "is_selected": false
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": true
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "4 scene cards are mapped for visual work.",
+      "progress_detail": "Scene design completed through claude_planner.",
+      "next_step": "Choose a visual provider or upload a storyboard.",
+      "has_outputs": true
+    },
+    {
+      "id": "visual_generation",
+      "label": "Visual Generation",
+      "description": "Generate stills, motion visuals, or video segments for each scene.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "scene_images",
+        "scene_videos",
+        "thumbnail_images"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "manual_review",
+        "scene_assets": [
+          {
+            "scene_id": "S1",
+            "provider": "manual_review",
+            "status": "ready",
+            "asset_type": "image_plan",
+            "prompt": "Hero opening card for 10 deadliest behavior thst most people ignore"
+          },
+          {
+            "scene_id": "S2",
+            "provider": "manual_review",
+            "status": "ready",
+            "asset_type": "image_plan",
+            "prompt": "Cutaway explaining the first inner stage of 10 deadliest behavior thst most people ignore"
+          },
+          {
+            "scene_id": "S3",
+            "provider": "manual_review",
+            "status": "ready",
+            "asset_type": "image_plan",
+            "prompt": "Close-up of the core mechanism inside 10 deadliest behavior thst most people ignore"
+          },
+          {
+            "scene_id": "S4",
+            "provider": "manual_review",
+            "status": "ready",
+            "asset_type": "image_plan",
+            "prompt": "Final reveal connecting 10 deadliest behavior thst most people ignore back to daily life"
+          }
+        ],
+        "thumbnail_candidates": [
+          {
+            "id": "thumb-1",
+            "label": "Bold close-up"
+          },
+          {
+            "id": "thumb-2",
+            "label": "Cutaway reveal"
+          }
+        ],
+        "automation_note": "Visual stage prepared through manual_review.",
+        "claude_lead": {
+          "active": true,
+          "note": "Claude is marked as lead for Visual Generation."
+        }
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:51:22.283175",
+          "event": "provider_changed",
+          "detail": "claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:51:27.697928",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:51:27.700075",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.902876",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.905979",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.405197",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.408797",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.789510",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.794940",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:43.993178",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:43.996871",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.778610",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.780732",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.790285",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.796965",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "scenes",
+        "visual_prompts",
+        "provider_settings"
+      ],
+      "contract_outputs": [
+        "scene_assets",
+        "thumbnail_candidates"
+      ],
+      "default_provider_id": "flow_images",
+      "provider_label": "Claude Lead",
+      "provider_kind": "agent",
+      "provider_mode": "semi_auto",
+      "provider_notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": true
+        },
+        {
+          "id": "chrome_operator",
+          "label": "Chrome Operator",
+          "kind": "automation",
+          "mode": "assistive",
+          "notes": "Controls browser-based tools or web apps with supervision.",
+          "is_selected": false
+        },
+        {
+          "id": "flow_images",
+          "label": "Google Flow",
+          "kind": "visual",
+          "mode": "auto",
+          "notes": "Use for image or visual prompt generation when Flow is preferred.",
+          "is_selected": false
+        },
+        {
+          "id": "comfyui_visuals",
+          "label": "ComfyUI Visuals",
+          "kind": "visual",
+          "mode": "auto",
+          "notes": "Use for node-based local image pipelines.",
+          "is_selected": false
+        },
+        {
+          "id": "invokeai_visuals",
+          "label": "InvokeAI Visuals",
+          "kind": "visual",
+          "mode": "auto",
+          "notes": "Use for local prompt-to-image generation.",
+          "is_selected": false
+        },
+        {
+          "id": "upload_assets",
+          "label": "Upload Assets",
+          "kind": "input",
+          "mode": "manual",
+          "notes": "Use uploaded files instead of generation for the current stage.",
+          "is_selected": false
+        },
+        {
+          "id": "skip_stage",
+          "label": "Skip Stage",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Mark the stage as intentionally skipped and continue with downstream stages.",
+          "is_selected": false
+        },
+        {
+          "id": "reuse_previous_outputs",
+          "label": "Reuse Previous Outputs",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Re-use existing outputs from a prior run instead of regenerating this stage.",
+          "is_selected": false
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": true
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "4 visual assets tracked, 0 still pending.",
+      "progress_detail": "Visual stage prepared through manual_review.",
+      "next_step": "Run image generation, upload scene art, or review the asset set.",
+      "has_outputs": true
+    },
+    {
+      "id": "audio_generation",
+      "label": "Audio Generation",
+      "description": "Generate narration, optional music direction, and spoken variants.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "narration_audio",
+        "music_track",
+        "voice_reference"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "manual_review",
+        "status": "review_required",
+        "voice_script": "دعنا نكشف ما يحدث فعلا داخل 10 deadliest behavior thst most people ignore. سنمر على المراحل الخفية خطوة بخطوة، ونوضح كيف تتحول الأجزاء الداخلية إلى نتيجة تراها كل يوم.",
+        "automation_note": "Audio stage is configured for manual_review but not auto-generated yet.",
+        "claude_lead": {
+          "active": true,
+          "note": "Claude is marked as lead for Audio Generation."
+        }
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:51:41.289805",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=elevenlabs_tts"
+        },
+        {
+          "timestamp": "2026-04-05T13:51:43.998505",
+          "event": "failed",
+          "detail": "HTTP Error 500: Internal Server Error"
+        },
+        {
+          "timestamp": "2026-04-05T13:51:44.031505",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=elevenlabs_tts"
+        },
+        {
+          "timestamp": "2026-04-05T13:51:47.116154",
+          "event": "failed",
+          "detail": "HTTP Error 500: Internal Server Error"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:01.658450",
+          "event": "provider_changed",
+          "detail": "claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:03.418119",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:03.421134",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.977589",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:03.980475",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.469693",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.474264",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.822864",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.825892",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:44.041475",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:44.045129",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.842719",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.844728",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.904311",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=claude_lead"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:09.912412",
+          "event": "completed",
+          "detail": "provider=claude_lead"
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "voice_script",
+        "language",
+        "voice_profile"
+      ],
+      "contract_outputs": [
+        "narration_audio",
+        "voice_metadata"
+      ],
+      "default_provider_id": "elevenlabs_tts",
+      "provider_label": "Claude Lead",
+      "provider_kind": "agent",
+      "provider_mode": "semi_auto",
+      "provider_notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": true
+        },
+        {
+          "id": "elevenlabs_tts",
+          "label": "ElevenLabs TTS",
+          "kind": "audio",
+          "mode": "auto",
+          "notes": "Primary voice generation provider for multilingual narration.",
+          "is_selected": false
+        },
+        {
+          "id": "upload_assets",
+          "label": "Upload Assets",
+          "kind": "input",
+          "mode": "manual",
+          "notes": "Use uploaded files instead of generation for the current stage.",
+          "is_selected": false
+        },
+        {
+          "id": "skip_stage",
+          "label": "Skip Stage",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Mark the stage as intentionally skipped and continue with downstream stages.",
+          "is_selected": false
+        },
+        {
+          "id": "reuse_previous_outputs",
+          "label": "Reuse Previous Outputs",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Re-use existing outputs from a prior run instead of regenerating this stage.",
+          "is_selected": false
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": true
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "Audio is waiting on a provider or upload.",
+      "progress_detail": "Audio stage is configured for manual_review but not auto-generated yet.",
+      "next_step": "Generate narration, upload audio, or mark the stage as skipped.",
+      "has_outputs": true
+    },
+    {
+      "id": "captions",
+      "label": "Captions",
+      "description": "Create subtitles or skip captions depending on project settings.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "srt_file",
+        "vtt_file",
+        "caption_segments_json"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "whisper_captions",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "whisper_captions",
+        "captions_file": "",
+        "timed_segments": [
+          {
+            "id": 1,
+            "start": 0,
+            "end": 3,
+            "text": "دعنا نكشف ما يحدث فعلا داخل 10 deadliest behavior thst most people ignore."
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 6,
+            "text": "سنمر على المراحل الخفية خطوة بخطوة، ونوضح كيف تتحول الأجزاء الداخلية إلى نتيجة تراها كل يوم."
+          }
+        ],
+        "automation_note": "Caption timing generated with a local fallback caption map."
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:52:17.095880",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:17.097583",
+          "event": "completed",
+          "detail": "provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:04.042139",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:04.045559",
+          "event": "completed",
+          "detail": "provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.539340",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.542547",
+          "event": "completed",
+          "detail": "provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.856661",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.860853",
+          "event": "completed",
+          "detail": "provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:44.100498",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:44.105028",
+          "event": "completed",
+          "detail": "provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.905887",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.908901",
+          "event": "completed",
+          "detail": "provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:10.021377",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=whisper_captions"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:10.028103",
+          "event": "completed",
+          "detail": "provider=whisper_captions"
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "voice_script",
+        "narration_audio",
+        "language"
+      ],
+      "contract_outputs": [
+        "captions_file",
+        "timed_segments"
+      ],
+      "default_provider_id": "whisper_captions",
+      "provider_label": "Whisper Captions",
+      "provider_kind": "caption",
+      "provider_mode": "auto",
+      "provider_notes": "Generate subtitles locally.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": false
+        },
+        {
+          "id": "whisper_captions",
+          "label": "Whisper Captions",
+          "kind": "caption",
+          "mode": "auto",
+          "notes": "Generate subtitles locally.",
+          "is_selected": true
+        },
+        {
+          "id": "upload_assets",
+          "label": "Upload Assets",
+          "kind": "input",
+          "mode": "manual",
+          "notes": "Use uploaded files instead of generation for the current stage.",
+          "is_selected": false
+        },
+        {
+          "id": "skip_stage",
+          "label": "Skip Stage",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Mark the stage as intentionally skipped and continue with downstream stages.",
+          "is_selected": false
+        },
+        {
+          "id": "reuse_previous_outputs",
+          "label": "Reuse Previous Outputs",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Re-use existing outputs from a prior run instead of regenerating this stage.",
+          "is_selected": false
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": true
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "Captions include 2 timed segments.",
+      "progress_detail": "Caption timing generated with a local fallback caption map.",
+      "next_step": "Upload subtitles, regenerate captions, or skip if the project does not need them.",
+      "has_outputs": true
+    },
+    {
+      "id": "compile_preview",
+      "label": "Compile Preview",
+      "description": "Assemble a first-pass video preview for review.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "preview_video",
+        "timeline_file",
+        "project_file"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "resolve_renderer",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "resolve_renderer",
+        "status": "review_required",
+        "automation_note": "resolve_renderer is selected and ready for an assistive run."
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:52:27.893872",
+          "event": "provider_changed",
+          "detail": "resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:32.268277",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:32.270277",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:04.111967",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:04.114921",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.601444",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.604441",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.898359",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.903721",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:44.156044",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:44.159415",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.974213",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:58.977826",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:10.145489",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:10.152264",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "scene_assets",
+        "narration_audio",
+        "captions_file"
+      ],
+      "contract_outputs": [
+        "preview_video",
+        "preview_report"
+      ],
+      "default_provider_id": "local_renderer",
+      "provider_label": "DaVinci Resolve",
+      "provider_kind": "render",
+      "provider_mode": "assistive",
+      "provider_notes": "Use Resolve when you want timeline-based finishing.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": false
+        },
+        {
+          "id": "codex_builder",
+          "label": "Codex Builder",
+          "kind": "agent",
+          "mode": "assistive",
+          "notes": "Best for implementation, glue logic, and recovery when a stage breaks.",
+          "is_selected": false
+        },
+        {
+          "id": "local_renderer",
+          "label": "Local Renderer",
+          "kind": "render",
+          "mode": "auto",
+          "notes": "FFmpeg-based local compile path.",
+          "is_selected": false
+        },
+        {
+          "id": "resolve_renderer",
+          "label": "DaVinci Resolve",
+          "kind": "render",
+          "mode": "assistive",
+          "notes": "Use Resolve when you want timeline-based finishing.",
+          "is_selected": true
+        },
+        {
+          "id": "manual_review",
+          "label": "Manual Review",
+          "kind": "human",
+          "mode": "manual",
+          "notes": "Pause a stage for human approval or edits.",
+          "is_selected": false
+        },
+        {
+          "id": "upload_assets",
+          "label": "Upload Assets",
+          "kind": "input",
+          "mode": "manual",
+          "notes": "Use uploaded files instead of generation for the current stage.",
+          "is_selected": false
+        },
+        {
+          "id": "skip_stage",
+          "label": "Skip Stage",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Mark the stage as intentionally skipped and continue with downstream stages.",
+          "is_selected": false
+        },
+        {
+          "id": "reuse_previous_outputs",
+          "label": "Reuse Previous Outputs",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Re-use existing outputs from a prior run instead of regenerating this stage.",
+          "is_selected": false
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": true
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "Preview compile has not produced a file yet.",
+      "progress_detail": "resolve_renderer is selected and ready for an assistive run.",
+      "next_step": "Open the preview, switch render providers, or upload a timeline bundle.",
+      "has_outputs": true
+    },
+    {
+      "id": "production",
+      "label": "Production",
+      "description": "Produce the final export and save project outputs.",
+      "supports_upload": true,
+      "supports_skip": false,
+      "accepted_uploads": [
+        "final_video",
+        "thumbnail",
+        "metadata_bundle"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": "resolve_renderer",
+      "lead_agent": "claude",
+      "outputs": {
+        "provider_used": "resolve_renderer",
+        "status": "review_required",
+        "automation_note": "resolve_renderer is selected and ready for an assistive run."
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:52:44.796182",
+          "event": "provider_changed",
+          "detail": "codex_builder"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:50.327325",
+          "event": "provider_changed",
+          "detail": "resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:53.228922",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:52:53.231655",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:04.173832",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:04.176759",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.667119",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:16.670012",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.935064",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:53:56.936564",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:44.206233",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:44.210238",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:59.036094",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T13:54:59.039095",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:10.251941",
+          "event": "run_requested",
+          "detail": "mode=generate, provider=resolve_renderer"
+        },
+        {
+          "timestamp": "2026-04-05T14:10:10.258405",
+          "event": "completed",
+          "detail": "provider=resolve_renderer"
+        }
+      ],
+      "last_error": "",
+      "inputs": [
+        "approved_preview",
+        "render_settings"
+      ],
+      "contract_outputs": [
+        "final_video",
+        "final_audio",
+        "metadata_bundle"
+      ],
+      "default_provider_id": "local_renderer",
+      "provider_label": "DaVinci Resolve",
+      "provider_kind": "render",
+      "provider_mode": "assistive",
+      "provider_notes": "Use Resolve when you want timeline-based finishing.",
+      "provider_options": [
+        {
+          "id": "claude_lead",
+          "label": "Claude Lead",
+          "kind": "agent",
+          "mode": "semi_auto",
+          "notes": "Claude takes the lead on the stage plan, reviews the step, and can hand work to other providers where needed.",
+          "is_selected": false
+        },
+        {
+          "id": "codex_builder",
+          "label": "Codex Builder",
+          "kind": "agent",
+          "mode": "assistive",
+          "notes": "Best for implementation, glue logic, and recovery when a stage breaks.",
+          "is_selected": false
+        },
+        {
+          "id": "chrome_operator",
+          "label": "Chrome Operator",
+          "kind": "automation",
+          "mode": "assistive",
+          "notes": "Controls browser-based tools or web apps with supervision.",
+          "is_selected": false
+        },
+        {
+          "id": "local_renderer",
+          "label": "Local Renderer",
+          "kind": "render",
+          "mode": "auto",
+          "notes": "FFmpeg-based local compile path.",
+          "is_selected": false
+        },
+        {
+          "id": "resolve_renderer",
+          "label": "DaVinci Resolve",
+          "kind": "render",
+          "mode": "assistive",
+          "notes": "Use Resolve when you want timeline-based finishing.",
+          "is_selected": true
+        },
+        {
+          "id": "manual_review",
+          "label": "Manual Review",
+          "kind": "human",
+          "mode": "manual",
+          "notes": "Pause a stage for human approval or edits.",
+          "is_selected": false
+        },
+        {
+          "id": "upload_assets",
+          "label": "Upload Assets",
+          "kind": "input",
+          "mode": "manual",
+          "notes": "Use uploaded files instead of generation for the current stage.",
+          "is_selected": false
+        },
+        {
+          "id": "reuse_previous_outputs",
+          "label": "Reuse Previous Outputs",
+          "kind": "control",
+          "mode": "manual",
+          "notes": "Re-use existing outputs from a prior run instead of regenerating this stage.",
+          "is_selected": false
+        }
+      ],
+      "available_modes": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "helper": "Run the stage with the selected provider.",
+          "enabled": true
+        },
+        {
+          "id": "upload",
+          "label": "Upload",
+          "helper": "Attach user files and normalize them into the stage contract.",
+          "enabled": true
+        },
+        {
+          "id": "reuse",
+          "label": "Reuse",
+          "helper": "Keep the current outputs and move forward.",
+          "enabled": true
+        },
+        {
+          "id": "skip",
+          "label": "Skip",
+          "helper": "Mark the stage as intentionally skipped.",
+          "enabled": false
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "helper": "Pause for human edits or approval.",
+          "enabled": true
+        }
+      ],
+      "progress_headline": "Production is waiting on the final render.",
+      "progress_detail": "resolve_renderer is selected and ready for an assistive run.",
+      "next_step": "Promote the final export, upload the delivered file, or rerun the render.",
+      "has_outputs": true
+    }
+  ],
+  "outputs": [],
+  "notes": []
+}

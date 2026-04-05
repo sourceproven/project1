@@ -1,0 +1,45 @@
+{
+  "stages": [
+    {
+      "id": "intake",
+      "label": "Prompt Intake",
+      "family": "prompt",
+      "description": "Capture the core prompt, language, tone, and output format."
+    },
+    {
+      "id": "plan",
+      "label": "Director Pack",
+      "family": "planning",
+      "description": "Turn the prompt into titles, hook, and outline.",
+      "accepted_uploads": ["planning_doc", "outline"]
+    },
+    {
+      "id": "script",
+      "label": "Narrative Pack",
+      "family": "script",
+      "description": "Create voice script and scene logic.",
+      "accepted_uploads": ["voice_script", "scene_script"]
+    },
+    {
+      "id": "visuals",
+      "label": "Shot Blueprint",
+      "family": "visuals",
+      "description": "Define the scenes and visual prompts.",
+      "accepted_uploads": ["scene_json", "image_set", "video_clips"]
+    },
+    {
+      "id": "audio",
+      "label": "Voice And Sound",
+      "family": "audio",
+      "description": "Generate or inject narration audio.",
+      "accepted_uploads": ["narration_audio", "music_track"]
+    },
+    {
+      "id": "render",
+      "label": "Finishing",
+      "family": "render",
+      "description": "Compile the final video.",
+      "accepted_uploads": ["final_video", "preview_video"]
+    }
+  ]
+}

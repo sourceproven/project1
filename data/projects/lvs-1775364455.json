@@ -1,0 +1,238 @@
+{
+  "id": "lvs-1775364455",
+  "name": "Arabic Process Reveal",
+  "created_at": "2026-04-05T13:47:35.650993",
+  "updated_at": "2026-04-05T13:48:31.845152",
+  "topic": "كيف تبدأ دورة العصر داخل الغسالة",
+  "niche": "arabic process reveal shorts",
+  "tone": "واضح ومشوق",
+  "language": "arabic",
+  "workflow_template": "local-process-revealer",
+  "stage_order": [
+    "channel_setup",
+    "planning",
+    "scripting",
+    "scene_design",
+    "visual_generation",
+    "audio_generation",
+    "captions",
+    "compile_preview",
+    "production"
+  ],
+  "stages": [
+    {
+      "id": "channel_setup",
+      "label": "Channel Setup",
+      "description": "Create a project, capture topic inputs, and choose the initial workflow template.",
+      "supports_upload": true,
+      "supports_skip": false,
+      "accepted_uploads": [
+        "project_brief",
+        "research_notes"
+      ],
+      "mode": "generate",
+      "status": "complete",
+      "provider_id": null,
+      "lead_agent": "claude",
+      "outputs": {
+        "channel_name": "Arabic Process Reveal",
+        "topic": "كيف تبدأ دورة العصر داخل الغسالة",
+        "niche": "arabic process reveal shorts",
+        "tone": "واضح ومشوق",
+        "language": "arabic",
+        "workflow_template": "local-process-revealer"
+      },
+      "uploads": [],
+      "history": [
+        {
+          "timestamp": "2026-04-05T13:47:46.460729",
+          "event": "mode_changed",
+          "detail": "generate"
+        },
+        {
+          "timestamp": "2026-04-05T13:48:01.170732",
+          "event": "mode_changed",
+          "detail": "reuse"
+        },
+        {
+          "timestamp": "2026-04-05T13:48:04.942042",
+          "event": "mode_changed",
+          "detail": "generate"
+        },
+        {
+          "timestamp": "2026-04-05T13:48:31.843023",
+          "event": "run_requested",
+          "detail": "mode=generate, provider="
+        },
+        {
+          "timestamp": "2026-04-05T13:48:31.845152",
+          "event": "completed",
+          "detail": "provider="
+        }
+      ],
+      "last_error": ""
+    },
+    {
+      "id": "planning",
+      "label": "Planning",
+      "description": "Generate the concept, title directions, hook options, and outline.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "outline",
+        "script_notes",
+        "planning_doc"
+      ],
+      "mode": "generate",
+      "status": "pending",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    },
+    {
+      "id": "scripting",
+      "label": "Scripting",
+      "description": "Build narration, scene logic, captions, and production copy.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "voice_script",
+        "scene_script",
+        "captions_text"
+      ],
+      "mode": "generate",
+      "status": "pending",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    },
+    {
+      "id": "scene_design",
+      "label": "Scene Design",
+      "description": "Turn the script into scene cards with prompt-ready visual instructions.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "scene_json",
+        "storyboard",
+        "prompt_sheet"
+      ],
+      "mode": "generate",
+      "status": "pending",
+      "provider_id": "claude_lead",
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    },
+    {
+      "id": "visual_generation",
+      "label": "Visual Generation",
+      "description": "Generate stills, motion visuals, or video segments for each scene.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "scene_images",
+        "scene_videos",
+        "thumbnail_images"
+      ],
+      "mode": "generate",
+      "status": "pending",
+      "provider_id": "flow_images",
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    },
+    {
+      "id": "audio_generation",
+      "label": "Audio Generation",
+      "description": "Generate narration, optional music direction, and spoken variants.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "narration_audio",
+        "music_track",
+        "voice_reference"
+      ],
+      "mode": "generate",
+      "status": "pending",
+      "provider_id": "elevenlabs_tts",
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    },
+    {
+      "id": "captions",
+      "label": "Captions",
+      "description": "Create subtitles or skip captions depending on project settings.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "srt_file",
+        "vtt_file",
+        "caption_segments_json"
+      ],
+      "mode": "generate",
+      "status": "pending",
+      "provider_id": "whisper_captions",
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    },
+    {
+      "id": "compile_preview",
+      "label": "Compile Preview",
+      "description": "Assemble a first-pass video preview for review.",
+      "supports_upload": true,
+      "supports_skip": true,
+      "accepted_uploads": [
+        "preview_video",
+        "timeline_file",
+        "project_file"
+      ],
+      "mode": "generate",
+      "status": "pending",
+      "provider_id": "local_renderer",
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    },
+    {
+      "id": "production",
+      "label": "Production",
+      "description": "Produce the final export and save project outputs.",
+      "supports_upload": true,
+      "supports_skip": false,
+      "accepted_uploads": [
+        "final_video",
+        "thumbnail",
+        "metadata_bundle"
+      ],
+      "mode": "generate",
+      "status": "pending",
+      "provider_id": "local_renderer",
+      "lead_agent": "claude",
+      "outputs": {},
+      "uploads": [],
+      "history": [],
+      "last_error": ""
+    }
+  ],
+  "outputs": [],
+  "notes": []
+}
