@@ -19,6 +19,8 @@ from sqlalchemy import (
     String,
     Text,
     create_engine,
+    JSON,
+    Index,
 )
 from sqlalchemy.orm import declarative_base, relationship
 
@@ -221,3 +223,149 @@ class ToolDiagnosticLog(Base):
 
     # Relationships
     setup_requirements = relationship("ToolSetupRequirements", back_populates="diagnostics")
+
+
+# FIX #3: Picture Upload Context Routing Models
+
+
+class PictureAsset(Base):
+    """Stores uploaded picture assets with metadata"""
+    __tablename__ = "picture_assets"
+
+    id = Column(Integer, primary_key=True)
+    workflow_id = Column(String, nullable=False, index=True)
+    file_path = Column(String, nullable=False, unique=True)
+    filename = Column(String, nullable=False)
+    file_size = Column(Integer)
+    mime_type = Column(String)
+
+    width = Column(Integer)
+    height = Column(Integer)
+    upload_date = Column(DateTime, default=datetime.utcnow, index=True)
+
+    content_hash = Column(String, unique=True, index=True)
+
+    analyses = relationship("PictureAnalysis", back_populates="asset", cascade="all, delete-orphan")
+    blueprint_mappings = relationship("PictureBlueprintMapping", back_populates="asset", cascade="all, delete-orphan")
+    quality_assessments = relationship("PictureQualityAssessment", back_populates="asset", cascade="all, delete-orphan")
+
+    __table_args__ = (
+        Index("idx_workflow_date", "workflow_id", "upload_date"),
+    )
+
+
+class PictureAnalysis(Base):
+    """Stores vision AI analysis results for pictures"""
+    __tablename__ = "picture_analysis"
+
+    id = Column(Integer, primary_key=True)
+    picture_id = Column(Integer, ForeignKey("picture_assets.id"), nullable=False, index=True)
+
+    analysis_date = Column(DateTime, default=datetime.utcnow, index=True)
+    ai_model = Column(String)
+
+    description = Column(Text)
+    primary_subject = Column(String)
+    categories = Column(JSON)
+
+    text_content = Column(Text)
+    objects = Column(JSON)
+    colors = Column(JSON)
+    composition = Column(JSON)
+
+    mood = Column(String)
+    sentiment = Column(String)
+
+    brightness = Column(Float)
+    contrast = Column(Float)
+    sharpness = Column(Float)
+    blur_level = Column(Float)
+
+    asset = relationship("PictureAsset", back_populates="analyses")
+
+    __table_args__ = (
+        Index("idx_picture_model_date", "picture_id", "ai_model", "analysis_date"),
+    )
+
+
+class PictureBlueprintMapping(Base):
+    """Maps pictures to compatible blueprints with compatibility scores"""
+    __tablename__ = "picture_blueprint_mapping"
+
+    id = Column(Integer, primary_key=True)
+    picture_id = Column(Integer, ForeignKey("picture_assets.id"), nullable=False, index=True)
+
+    blueprint_id = Column(String, nullable=False, index=True)
+    blueprint_name = Column(String)
+
+    compatibility_score = Column(Float)
+    element_scores = Column(JSON)
+
+    is_recommended = Column(Boolean, default=False)
+    recommendation_reason = Column(Text)
+
+    is_used = Column(Boolean, default=False)
+    used_date = Column(DateTime, nullable=True)
+
+    asset = relationship("PictureAsset", back_populates="blueprint_mappings")
+
+    __table_args__ = (
+        Index("idx_blueprint_picture", "blueprint_id", "picture_id"),
+        Index("idx_blueprint_recommended", "blueprint_id", "is_recommended"),
+    )
+
+
+class PictureProcessingRules(Base):
+    """Defines processing rules for each blueprint"""
+    __tablename__ = "picture_processing_rules"
+
+    id = Column(Integer, primary_key=True)
+
+    blueprint_id = Column(String, unique=True, nullable=False, index=True)
+    blueprint_name = Column(String)
+
+    description = Column(Text)
+
+    element_rules = Column(JSON)
+    validation_rules = Column(JSON)
+    transformation_rules = Column(JSON)
+
+    quality_threshold = Column(Float, default=0.7)
+    auto_optimize = Column(Boolean, default=True)
+
+    __table_args__ = (
+        Index("idx_blueprint_id", "blueprint_id"),
+    )
+
+
+class PictureQualityAssessment(Base):
+    """Quality assessment of pictures for specific blueprints"""
+    __tablename__ = "picture_quality_assessment"
+
+    id = Column(Integer, primary_key=True)
+    picture_id = Column(Integer, ForeignKey("picture_assets.id"), nullable=False, index=True)
+    blueprint_id = Column(String, nullable=False, index=True)
+
+    assessment_date = Column(DateTime, default=datetime.utcnow, index=True)
+
+    quality_score = Column(Float)
+    meets_requirements = Column(Boolean)
+
+    resolution_score = Column(Float)
+    clarity_score = Column(Float)
+    composition_score = Column(Float)
+    subject_match_score = Column(Float)
+    color_harmony_score = Column(Float)
+
+    issues = Column(JSON)
+    recommendations = Column(JSON)
+
+    ready_for_production = Column(Boolean, default=False)
+    confidence = Column(Float)
+
+    asset = relationship("PictureAsset", back_populates="quality_assessments")
+
+    __table_args__ = (
+        Index("idx_blueprint_quality", "blueprint_id", "quality_score"),
+        Index("idx_production_ready", "blueprint_id", "ready_for_production"),
+    )

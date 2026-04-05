@@ -15,6 +15,17 @@ from .models import (
     ToolHealthStatus,
     ToolDiagnosticLog,
 )
+try:
+    from .models import (
+        PictureAsset,
+        PictureAnalysis,
+        PictureBlueprintMapping,
+        PictureProcessingRules,
+        PictureQualityAssessment,
+    )
+except ImportError:
+    pass
+
 from .agents import ExecutorAgent, MonitorAgent
 
 __all__ = [
@@ -31,4 +42,9 @@ __all__ = [
     "ToolDiagnosticLog",
     "ExecutorAgent",
     "MonitorAgent",
+    "PictureAsset",
+    "PictureAnalysis",
+    "PictureBlueprintMapping",
+    "PictureProcessingRules",
+    "PictureQualityAssessment",
 ]
