@@ -5,45 +5,101 @@ import shutil
 import urllib.request
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import uvicorn
 
-from .database import init_db
+from .database import database_ready, init_db
 from .api_tools import router as tools_router
 
-ROOT = Path(r"D:\project3\local-video-studio")
+ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
+
 CONFIG_DIR = ROOT / "config"
 DATA_DIR = ROOT / "data"
 PROJECTS_DIR = DATA_DIR / "projects"
 UPLOADS_DIR = DATA_DIR / "uploads"
 WEBUI_DIR = ROOT / "webui"
-LOCAL_MEDIA_BRIDGE = "http://127.0.0.1:8031"
-OPENCLAW_URL = os.environ.get("OPENCLAW_URL", "https://api.openclaw.com/v1").rstrip("/")
-OPENCLAW_MODEL = os.environ.get("OPENCLAW_MODEL", "anthropic/claude-sonnet-4-6")
+LOCAL_MEDIA_BRIDGE = os.environ.get("LOCAL_MEDIA_BRIDGE", "http://127.0.0.1:8031").rstrip("/")
+OPENCLAW_URL = os.environ.get("OPENCLAW_URL", "http://127.0.0.1:18789/v1").rstrip("/")
+OPENCLAW_MODEL = os.environ.get("OPENCLAW_MODEL", "ollama/qwen2.5:7b-instruct-q4_K_M")
 OPENCLAW_API_KEY = os.environ.get("OPENCLAW_API_KEY", "").strip()
-PORT = 8041
+LVS_API_TOKEN = os.environ.get("LVS_API_TOKEN", "").strip()
+LVS_AUTO_INIT_DB = os.environ.get("LVS_AUTO_INIT_DB", "").strip().lower() in {"1", "true", "yes", "on"}
+PORT = int(os.environ.get("PORT", "8041"))
 
 PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
+DEFAULT_ALLOWED_ORIGINS = [
+    f"http://127.0.0.1:{PORT}",
+    f"http://localhost:{PORT}",
+]
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("LVS_CORS_ALLOWED_ORIGINS", ",".join(DEFAULT_ALLOWED_ORIGINS)).split(",")
+    if origin.strip()
+]
+MEDIA_ROOTS = [DATA_DIR.resolve()]
+
 APP = FastAPI(title="Local Video Studio", version="1.0")
 APP.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=CORS_ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Initialize database
-init_db()
+def is_loopback_request(request: Request) -> bool:
+    client_host = request.client.host if request.client else ""
+    return client_host in {"127.0.0.1", "::1", "localhost"}
+
+
+def extract_bearer_token(authorization: Optional[str]) -> Optional[str]:
+    if not authorization:
+        return None
+    scheme, _, token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        return None
+    return token.strip()
+
+
+def require_api_access(
+    request: Request,
+    authorization: Optional[str] = Header(default=None),
+    x_api_key: Optional[str] = Header(default=None),
+) -> None:
+    if not LVS_API_TOKEN and is_loopback_request(request):
+        return
+
+    expected = LVS_API_TOKEN
+    if not expected:
+        raise HTTPException(status_code=503, detail="API token not configured for non-local access")
+
+    presented = x_api_key or extract_bearer_token(authorization)
+    if presented != expected:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+
+@APP.on_event("startup")
+async def startup_event() -> None:
+    if LVS_AUTO_INIT_DB:
+        init_db()
+        return
+    if not database_ready():
+        raise RuntimeError(
+            "Database schema is not initialized. Run `python -m backend.db_admin init` "
+            "or set LVS_AUTO_INIT_DB=true for local development."
+        )
+
 
 # Include API routers
-APP.include_router(tools_router)
+APP.include_router(tools_router, dependencies=[Depends(require_api_access)])
 
 
 def read_json(path: Path, default: Any):
@@ -391,7 +447,7 @@ async def api_projects():
 
 
 @APP.post("/api/projects")
-async def api_create_project(payload: Dict[str, Any]):
+async def api_create_project(payload: Dict[str, Any], _: None = Depends(require_api_access)):
     project = create_project(payload)
     save_project(project)
     return enrich_project(project)
@@ -403,7 +459,7 @@ async def api_get_project(project_id: str):
 
 
 @APP.post("/api/projects/{project_id}/stage/{stage_id}/provider")
-async def api_set_provider(project_id: str, stage_id: str, payload: Dict[str, Any]):
+async def api_set_provider(project_id: str, stage_id: str, payload: Dict[str, Any], _: None = Depends(require_api_access)):
     project = get_project(project_id)
     stage = get_stage(project, stage_id)
     stage["provider_id"] = payload.get("provider_id")
@@ -412,7 +468,7 @@ async def api_set_provider(project_id: str, stage_id: str, payload: Dict[str, An
 
 
 @APP.post("/api/projects/{project_id}/stage/{stage_id}/mode")
-async def api_set_mode(project_id: str, stage_id: str, payload: Dict[str, Any]):
+async def api_set_mode(project_id: str, stage_id: str, payload: Dict[str, Any], _: None = Depends(require_api_access)):
     project = get_project(project_id)
     stage = get_stage(project, stage_id)
     stage["mode"] = payload.get("mode", "generate")
@@ -421,13 +477,13 @@ async def api_set_mode(project_id: str, stage_id: str, payload: Dict[str, Any]):
 
 
 @APP.post("/api/projects/{project_id}/stage/{stage_id}/run")
-async def api_run_stage(project_id: str, stage_id: str):
+async def api_run_stage(project_id: str, stage_id: str, _: None = Depends(require_api_access)):
     project = get_project(project_id)
     return enrich_stage(run_stage(project, stage_id))
 
 
 @APP.post("/api/projects/{project_id}/run")
-async def api_run_project(project_id: str):
+async def api_run_project(project_id: str, _: None = Depends(require_api_access)):
     project = get_project(project_id)
     for stage_id in ["plan", "script", "visuals", "audio", "render"]:
         run_stage(project, stage_id)
@@ -435,7 +491,13 @@ async def api_run_project(project_id: str):
 
 
 @APP.post("/api/projects/{project_id}/stage/{stage_id}/upload")
-async def api_upload_stage(project_id: str, stage_id: str, files: List[UploadFile] = File(default=[]), note: str = Form(default="")):
+async def api_upload_stage(
+    project_id: str,
+    stage_id: str,
+    files: List[UploadFile] = File(default=[]),
+    note: str = Form(default=""),
+    _: None = Depends(require_api_access),
+):
     project = get_project(project_id)
     stage = get_stage(project, stage_id)
     target_dir = UPLOADS_DIR / project_id / stage_id
@@ -456,10 +518,13 @@ async def api_upload_stage(project_id: str, stage_id: str, files: List[UploadFil
 
 
 @APP.get("/api/media")
-async def api_media(path: str):
-    file_path = Path(path)
-    if not file_path.exists():
+async def api_media(path: str, _: None = Depends(require_api_access)):
+    requested = Path(path)
+    file_path = (ROOT / requested).resolve() if not requested.is_absolute() else requested.resolve()
+    if not file_path.exists() or not file_path.is_file():
         raise HTTPException(status_code=404, detail="File not found")
+    if not any(root == file_path or root in file_path.parents for root in MEDIA_ROOTS):
+        raise HTTPException(status_code=403, detail="File path is outside allowed media roots")
     return FileResponse(file_path)
 
 
