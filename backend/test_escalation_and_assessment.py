@@ -25,15 +25,12 @@ def sample_escalation_rule(test_db):
     rule = Fallback_Escalation_Rules(
         blueprint_id=1,
         blueprint_name="Product Hero Shot",
-        blueprint_tier=BlueprintTier.CONTENT_CREATION,
-        error_category=ErrorCategory.API_FAILURE,
+        blueprint_tier="content_creation",
         escalation_required=True,
         timeout_seconds=300,
-        max_retry_attempts=3,
-        retry_backoff_multiplier=1.5,
-        escalation_target="user",
-        approval_required=False,
         auto_escalate_after_attempts=2,
+        escalation_target="user",
+        fallback_strategy="retry_with_backoff",
     )
     test_db.add(rule)
     test_db.commit()
@@ -129,4 +126,4 @@ class TestBlueprint19Assessment:
         task = Blueprint19AssessmentTask(test_db)
         report = task.run_assessment()
         assert report.assessment_status == AssessmentStatus.COMPLETED
-        assert report.current_chase_level is not None
+        assert report.current_level is not None

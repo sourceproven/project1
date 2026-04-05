@@ -1,7 +1,10 @@
 """Blueprint compatibility matching algorithm"""
 
 from typing import Dict, List, Any
-from blueprint_rules import BLUEPRINT_RULES, get_all_blueprint_ids
+try:
+    from blueprint_rules import BLUEPRINT_RULES, get_all_blueprint_ids
+except ImportError:
+    from .blueprint_rules import BLUEPRINT_RULES, get_all_blueprint_ids
 
 
 class BlueprintMatcher:

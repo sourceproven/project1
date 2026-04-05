@@ -2,13 +2,24 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from pathlib import Path
 import os
-from models import get_engine, get_session, PictureAsset, PictureAnalysis, PictureBlueprintMapping, PictureQualityAssessment
-from vision_ai import VisionAnalyzer, get_image_dimensions, get_file_hash
-from blueprint_matcher import BlueprintMatcher
-from blueprint_rules import get_blueprint_rules
+try:
+    from models import PictureAsset, PictureAnalysis, PictureBlueprintMapping, PictureQualityAssessment
+    from database import engine, SessionLocal
+    from vision_ai import VisionAnalyzer, get_image_dimensions, get_file_hash
+    from blueprint_matcher import BlueprintMatcher
+    from blueprint_rules import get_blueprint_rules
+except ImportError:
+    from .models import PictureAsset, PictureAnalysis, PictureBlueprintMapping, PictureQualityAssessment
+    from .database import engine, SessionLocal
+    from .vision_ai import VisionAnalyzer, get_image_dimensions, get_file_hash
+    from .blueprint_matcher import BlueprintMatcher
+    from .blueprint_rules import get_blueprint_rules
 
 router = APIRouter(prefix="/api/v1", tags=["pictures"])
-engine = get_engine()
+
+def get_session():
+    return SessionLocal()
+
 matcher = BlueprintMatcher()
 analyzer = VisionAnalyzer(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 UPLOAD_DIR = Path("./data/uploads")
@@ -16,7 +27,7 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 @router.post("/workflows/{workflow_id}/picture-upload")
 async def upload_picture(workflow_id: str, file: UploadFile = File(...)):
-    session = get_session(engine)
+    session = get_session()
     file_path = UPLOAD_DIR / workflow_id / file.filename
     file_path.parent.mkdir(parents=True, exist_ok=True)
     content = await file.read()
@@ -32,7 +43,7 @@ async def upload_picture(workflow_id: str, file: UploadFile = File(...)):
 
 @router.get("/pictures/{picture_id}/analysis")
 async def get_picture_analysis(picture_id: int):
-    session = get_session(engine)
+    session = get_session()
     picture = session.query(PictureAsset).filter(PictureAsset.id == picture_id).first()
     if not picture:
         raise HTTPException(status_code=404, detail="Not found")
@@ -45,7 +56,7 @@ async def get_picture_analysis(picture_id: int):
 
 @router.get("/pictures/{picture_id}/blueprint-fit")
 async def get_blueprint_fit(picture_id: int):
-    session = get_session(engine)
+    session = get_session()
     picture = session.query(PictureAsset).filter(PictureAsset.id == picture_id).first()
     if not picture:
         raise HTTPException(status_code=404)
@@ -59,7 +70,7 @@ async def get_blueprint_fit(picture_id: int):
 
 @router.post("/pictures/{picture_id}/process")
 async def process_picture(picture_id: int, blueprint_id: str):
-    session = get_session(engine)
+    session = get_session()
     picture = session.query(PictureAsset).filter(PictureAsset.id == picture_id).first()
     if not picture:
         raise HTTPException(status_code=404)
@@ -69,7 +80,7 @@ async def process_picture(picture_id: int, blueprint_id: str):
 
 @router.get("/pictures/{picture_id}/quality/{blueprint_id}")
 async def assess_quality(picture_id: int, blueprint_id: str):
-    session = get_session(engine)
+    session = get_session()
     picture = session.query(PictureAsset).filter(PictureAsset.id == picture_id).first()
     if not picture:
         raise HTTPException(status_code=404)

@@ -124,48 +124,35 @@ class Blueprint19AssessmentTask:
     
     def run_assessment(self) -> Strategic_Assessment_Reports:
         """Run strategic assessment and create report."""
-        assessment_id = f"assess-{datetime.utcnow().isoformat()}"
-        
         # Assess Chase level
         level_assessment = self.assess_chase_level()
         current_level = level_assessment["current_level"]
-        
+
         # Create gap analysis
         gap_analysis = self.create_gap_analysis(current_level)
-        
+
         # Create roadmap
         roadmap_data = self.create_roadmap(current_level)
-        
-        # Build recommendations
-        recommendations = [
-            "Implement more robust error handling mechanisms",
-            "Expand context window management capabilities",
-            "Develop autonomous decision-making framework",
-            "Create comprehensive monitoring and logging",
-            "Establish automated recovery procedures",
-        ]
-        
+
+        # Build assessment notes
+        assessment_notes = f"Current level: {current_level}/6. Gap: {6 - current_level} levels. ETA to L6: {roadmap_data['estimated_months']} months."
+
         # Create assessment report
         report = Strategic_Assessment_Reports(
-            assessment_id=assessment_id,
-            report_period=datetime.utcnow().strftime("%Y-%m"),
-            current_chase_level=current_level,
-            target_chase_level=6,
+            current_level=current_level,
+            target_level=6,
             assessment_status=AssessmentStatus.COMPLETED,
             gap_analysis=gap_analysis,
             roadmap=roadmap_data["roadmap"],
-            roadmap_estimated_months=roadmap_data["estimated_months"],
             capability_scores=level_assessment["capability_scores"],
             readiness_score=level_assessment["readiness_score"],
-            key_findings=f"Current level: {current_level}/6. Gap: {6 - current_level} levels. ETA to L6: {roadmap_data['estimated_months']} months.",
-            recommendations=recommendations,
-            assessment_notes="Monthly strategic assessment for Blueprint 19 Chase AI capabilities.",
+            notes=assessment_notes,
         )
-        
+
         self.db.add(report)
         self.db.commit()
         self.db.refresh(report)
-        
+
         return report
     
     def schedule_monitoring_task(

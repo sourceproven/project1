@@ -127,9 +127,7 @@ class VisionAnalyzer:
 Provide ONLY the JSON output, no other text."""
 
         if context:
-            base_prompt += f"
-
-Context: {context}"
+            base_prompt += f"\n\nContext: {context}"
 
         return base_prompt
 

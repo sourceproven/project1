@@ -59,11 +59,11 @@ class FallbackAgent:
         """Create escalation record."""
         error_category = self.categorize_error(error)
         timeout_at = datetime.utcnow() + timedelta(seconds=rule.timeout_seconds)
-        
+
         escalation = Escalation_History(
             execution_id=execution_id,
             blueprint_id=blueprint_id,
-            error_category=error_category,
+            error_category=error_category.value,
             error_message=str(error),
             escalation_status=EscalationStatus.PENDING,
             escalation_target=rule.escalation_target,
@@ -71,11 +71,11 @@ class FallbackAgent:
             escalated_at=datetime.utcnow(),
             timeout_at=timeout_at,
         )
-        
+
         self.db.add(escalation)
         self.db.commit()
         self.db.refresh(escalation)
-        
+
         return escalation
     
     def log_outcome(
@@ -91,6 +91,7 @@ class FallbackAgent:
         duration_seconds: float = 0.0
     ) -> Fallback_Outcome_Log:
         """Log fallback outcome."""
+        import json
         outcome = Fallback_Outcome_Log(
             execution_id=execution_id,
             blueprint_id=blueprint_id,
@@ -98,15 +99,15 @@ class FallbackAgent:
             is_successful=is_successful,
             original_error=original_error,
             fallback_action=fallback_action,
-            fallback_result=fallback_result,
+            fallback_result=json.dumps(fallback_result) if fallback_result else None,
             retry_count=retry_count,
-            total_duration_seconds=duration_seconds,
+            duration_seconds=duration_seconds,
         )
-        
+
         self.db.add(outcome)
         self.db.commit()
         self.db.refresh(outcome)
-        
+
         return outcome
     
     def handle_fallback(
@@ -152,6 +153,7 @@ class FallbackAgent:
                 is_successful=False,
                 original_error=str(error),
                 fallback_action=f"Escalated to {rule.escalation_target}",
+                fallback_result={"escalation_id": escalation.execution_id},
                 retry_count=retry_count,
                 duration_seconds=time.time() - start_time
             )
@@ -160,8 +162,7 @@ class FallbackAgent:
                 "status": "escalated",
                 "escalation_id": escalation.execution_id,
                 "escalation_target": rule.escalation_target,
-                "approval_required": rule.approval_required,
-                "timeout_at": escalation.timeout_at.isoformat(),
+                "timeout_at": escalation.timeout_at.isoformat() if escalation.timeout_at else None,
                 "error_category": error_category.value,
             }
         else:
