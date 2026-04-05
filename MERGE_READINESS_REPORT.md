@@ -38,9 +38,9 @@ The implementation is code-complete, locally tested, and documented. **Final mer
 | Blocker | Component | Change | Impact |
 |---------|-----------|--------|--------|
 | **Security** | /api/media endpoint | Added path validation, restricted to MEDIA_ROOTS | Prevents arbitrary file read |
-| **Authentication** | Mutating endpoints | Added require_api_access() dependency, LVS_API_TOKEN check | Non-loopback requests now authenticated |
+| **Authentication** | Mutating endpoints | Added require_api_access() dependency, LVS_API_TOKEN always required | All requests require explicit token (no loopback bypass) |
 | **Configuration** | CORS, paths, URLs | Environment-driven via LVS_* variables | Hardcoded values removed |
-| **Migration** | Database init | Replaced auto-init with database_ready() + explicit init | Enables reversible deployment |
+| **Migration** | Database init | Replaced auto-init with database_ready() + explicit init | Fresh-schema initialization (not reversible migrations) |
 
 **Commit:** `167cfd6` - "Implement deployment unblockers: security hardening, auth, config migration"
 
@@ -94,11 +94,12 @@ Post-Commit: ✅ VERIFIED
   - Environment-driven CORS configuration
   - Startup database readiness check
 
-- **backend/database.py** (+25 lines)
+- **backend/database.py** (+30 lines)
   - Added database_ready() function
   - get_existing_tables() for schema verification
   - EXPECTED_TABLES constant for validation
   - Removed auto-init behavior
+  - **IMPORTANT:** Fresh-schema initialization only (not reversible migrations)
 
 - **backend/models.py** (+602 lines)
   - Consolidated schemas for all 8 fixes

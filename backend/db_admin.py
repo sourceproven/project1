@@ -9,6 +9,20 @@ from .database import EXPECTED_TABLES, database_ready, get_existing_tables, init
 
 
 def cmd_init() -> int:
+    """
+    Initialize database schema (fresh deployment only).
+
+    This creates all tables from the ORM definition. It does NOT support
+    schema upgrades, rollbacks, or versioned migrations on existing data.
+
+    Use only for:
+    - Fresh deployments (empty database)
+    - Development/testing environments
+    - Initial setup of new instances
+
+    For production upgrades, a real migration system must be implemented.
+    See MERGE_READINESS_REPORT.md for details.
+    """
     init_db()
     print(f"Initialized database with {len(EXPECTED_TABLES)} expected tables.")
     return 0

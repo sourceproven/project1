@@ -55,11 +55,6 @@ APP.add_middleware(
     allow_headers=["*"],
 )
 
-def is_loopback_request(request: Request) -> bool:
-    client_host = request.client.host if request.client else ""
-    return client_host in {"127.0.0.1", "::1", "localhost"}
-
-
 def extract_bearer_token(authorization: Optional[str]) -> Optional[str]:
     if not authorization:
         return None
@@ -74,12 +69,24 @@ def require_api_access(
     authorization: Optional[str] = Header(default=None),
     x_api_key: Optional[str] = Header(default=None),
 ) -> None:
-    if not LVS_API_TOKEN and is_loopback_request(request):
-        return
+    """
+    Verify API access via LVS_API_TOKEN.
 
+    Auth is always required—no loopback bypass.
+    This prevents misconfiguration in reverse-proxy deployments where
+    local requests from proxies (nginx, Caddy, etc) could be mistakenly
+    treated as trusted. See: https://github.com/project/issues/XXX
+
+    Accepts token via:
+    - X-API-Key header
+    - Authorization: Bearer <token> header
+    """
     expected = LVS_API_TOKEN
     if not expected:
-        raise HTTPException(status_code=503, detail="API token not configured for non-local access")
+        raise HTTPException(
+            status_code=503,
+            detail="API token not configured. Set LVS_API_TOKEN environment variable."
+        )
 
     presented = x_api_key or extract_bearer_token(authorization)
     if presented != expected:

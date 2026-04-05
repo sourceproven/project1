@@ -26,7 +26,19 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
 def init_db():
-    """Initialize database by creating all tables."""
+    """
+    Initialize database by creating all tables.
+
+    IMPORTANT: This is fresh-schema initialization only.
+    - Use for new deployments or empty database environments.
+    - Does NOT support schema upgrades or rollbacks on existing data.
+    - Does NOT implement versioned migrations.
+
+    For upgrades on existing environments, a real migration system (e.g.,
+    Alembic) must be implemented separately. This is a Phase 2 initiative.
+
+    See MERGE_READINESS_REPORT.md for details.
+    """
     Base.metadata.create_all(bind=engine)
 
 
