@@ -2,14 +2,14 @@ import pytest
 import sys
 sys.path.insert(0, '.')
 
-from models import (
+from .models import (
     PictureAsset, PictureAnalysis, PictureBlueprintMapping,
     PictureProcessingRules, PictureQualityAssessment
 )
-from database import engine, SessionLocal, init_db
-from blueprint_matcher import BlueprintMatcher
-from blueprint_rules import get_blueprint_rules, get_all_blueprint_ids
-from vision_ai import VisionAnalyzer
+from .database import engine, SessionLocal, init_db
+from .blueprint_matcher import BlueprintMatcher
+from .blueprint_rules import get_blueprint_rules, get_all_blueprint_ids
+from .vision_ai import VisionAnalyzer
 import tempfile
 import os
 
